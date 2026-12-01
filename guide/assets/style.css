@@ -70,6 +70,14 @@ h2 small { font-size: var(--s-0); font-weight: 400; color: var(--ink-2); }
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 .nomf .hl .katex-display { margin: 0.15rem 0; }
+/* multi-line text box: highlight each wrapped line, like a marker */
+.nomf .hl.lines { background: none; padding: 0; }
+.nomf .hl.lines p { margin: 0.1rem 0; }
+.nomf .hl.lines > p > span {
+  background: linear-gradient(100deg, transparent 0.4%, var(--hl) 1.2%, var(--hl) 98.4%, transparent 99.4%);
+  background-size: 100% 78%; background-position: 0 60%; background-repeat: no-repeat;
+  padding: 0 0.3rem; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
 
 /* skills */
 .uses { font-size: var(--s-0); color: var(--ink-2); margin-left: 0.4rem; font-weight: 400; }

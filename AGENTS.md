@@ -134,8 +134,14 @@ Pick whichever is clearer for the reader; don't translate for the sake of it. Ad
   1.4 matrices, 1.5 polar coords, 1.6 vectors, 1.7 proof by induction.
 - FP2 (Paper 2): 2.1 hyperbolic fns, 2.2 matrices, 2.3 differentiation, 2.4 integration,
   2.5 complex numbers, 2.6 differential equations.
+- FM (Paper 3): 3.1 projectiles, 3.2 rigid body equilibrium, 3.3 circular motion, 3.4 Hooke's law,
+  3.5 variable force, 3.6 momentum.
+- FS (Paper 4): 4.1 continuous random variables, 4.2 inference (normal, t), 4.3 χ² tests, 4.4 non-parametric tests,
+  4.5 PGFs.
 - List lives in `guide/units.json`. Unit with no source folder ⇒ builds as "not done" placeholder.
 - Done: FP1 1.6 vectors, FP2 2.2 matrices, FP2 2.6 differential equations.
+- Partial: FS 4.4 sign test + Wilcoxon signed-rank (single, paired; table + normal). Not yet: Wilcoxon rank-sum
+  (7 distinct 2020–25 questions), "Watch it solved".
 
 ## Workflow per unit
 
