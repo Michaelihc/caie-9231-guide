@@ -1,0 +1,84 @@
+<section id="skills">
+  <h2>Skills</h2>
+
+  <div class="item" id="S1">
+    <span class="id">S1</span>
+    <div>
+      <span class="name">Sign test (paired or single sample)</span>
+      <p class="trigger"><b>When:</b> "Carry out a sign test …". Paired: two values per subject (practical mark and written mark per student). Single: one list vs a given median (salaries vs given median 32 500).</p>
+      <ol class="steps">
+        <li>Each subject: second − first (single: value − given median). Write only the sign.</li>
+        <li>Count +'s and −'s. $n$ = how many signs.</li>
+        <li>Write <span class="fx" data-f="F1">H₀, H₁</span>.</li>
+        <li><span class="fx" data-f="F2">$X\sim\text{B}(n,\frac12)$</span>. 1-tail: count the sign H₁ says is rare (H₁ second &gt; first ⇒ −'s rare; second &lt; first ⇒ +'s rare) ⇒ P($X\le$ that count). 2-tail: smaller count.</li>
+        <li>Compare tail prob with α (1-tail) or α/2 (2-tail). Tail prob ≤ it ⇒ reject H₀.</li>
+        <li><span class="fx" data-f="F1">Conclusion in context</span>.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>Sign test and Wilcoxon on same data</summary>
+          <ul>
+            <li>Do both in full, state both conclusions. They can disagree: sign test throws away sizes ⇒ weaker.</li>
+          </ul>
+        </details>
+        <details><summary>"Comment on the experiment"</summary>
+          <ul>
+            <li>Everyone did A before B ⇒ practice or tiredness, not the treatment, may explain the difference. Say which, in context.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="item" id="S2">
+    <span class="id">S2</span>
+    <div>
+      <span class="name">Wilcoxon signed-rank test, table ($n\le20$)</span>
+      <p class="trigger"><b>When:</b> "Carry out a Wilcoxon signed-rank test" (single: one list vs given median) or "Wilcoxon matched-pairs signed-rank test" (paired: two values per subject), up to 20 values.</p>
+      <ol class="steps">
+        <li>Each subject: second − first (single: value − given median). Keep the sign.</li>
+        <li>Rank sizes, ignoring sign: smallest = 1. Put each sign back on its rank.</li>
+        <li><span class="fx" data-f="F3">$P$ = sum of + ranks, $Q$ = sum of − ranks</span>. Check $P+Q=\frac12n(n+1)$.</li>
+        <li>Write <span class="fx" data-f="F1">H₀, H₁</span>.</li>
+        <li><span class="fx" data-f="F3">$T$ = smaller of $P$, $Q$</span>. 1-tail: smaller sum must be the sign H₁ says is rare (second &gt; first ⇒ $Q$ small; second &lt; first ⇒ $P$ small). If not ⇒ accept H₀.</li>
+        <li>MF19 table: row $n$; column whose header for your tail (one-tailed or two-tailed row) = α ⇒ critical value. e.g. 2-tail 5% = column headed two-tailed 0.05.</li>
+        <li>$T\le$ critical value ⇒ reject H₀. <span class="fx" data-f="F1">Conclusion in context</span>.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>Looks paired, but one median given</summary>
+          <ul>
+            <li>e.g. "median on cold day was 22.0 m", then a list of hot-day throws. Different people / no pairing ⇒ single sample: value − 22.0.</li>
+          </ul>
+        </details>
+        <details><summary>One data value corrected</summary>
+          <ul>
+            <li>Difference changes sign, size order same ⇒ its rank moves to the other sum: new $T$ = old $T$ ± that rank. Same critical value, compare again.</li>
+            <li>Size order changes too ⇒ re-rank.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="item" id="S3">
+    <span class="id">S3</span>
+    <div>
+      <span class="name">Wilcoxon signed-rank test, normal ($n>20$)</span>
+      <p class="trigger"><b>When:</b> Wilcoxon signed-rank (single or paired) with more than 20 values, or "use a suitable approximation".</p>
+      <ol class="steps">
+        <li>Steps 1–5 of <a href="#S2">S2</a> ⇒ $T$ (incl. $P+Q$ check and 1-tail direction check).</li>
+        <li><span class="fx" data-f="F4">Mean $\frac14n(n+1)$, variance $\frac1{24}n(n+1)(2n+1)$</span>.</li>
+        <li><span class="fx" data-f="F4">$z=\dfrac{T+0.5-\text{mean}}{\text{sd}}$</span>.</li>
+        <li>Critical $z$ for α (2-tail: α/2 each side). $z<-$critical ⇒ reject H₀. Or compare $\Phi(z)$ with α (α/2).</li>
+        <li><span class="fx" data-f="F1">Conclusion in context</span>.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>Find least / greatest $T$ for a given conclusion</summary>
+          <ul>
+            <li>Set $\dfrac{T+0.5-\text{mean}}{\text{sd}}=-$critical $z$, solve for $T$.</li>
+            <li>"Not sufficient evidence" (accept) ⇒ $T\ge$ that ⇒ least $T$ = round <b>up</b>. Reject ⇒ $T\le$ that ⇒ greatest $T$ = round <b>down</b>.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
