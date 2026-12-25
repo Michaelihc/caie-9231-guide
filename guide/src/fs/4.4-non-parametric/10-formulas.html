@@ -20,8 +20,78 @@
     </div>
   </div>
 
-  <div class="item nomf" id="F2">
+  <div class="item" id="F2">
     <span class="id">F2</span>
+    <div>
+      <span class="name">Wilcoxon signed-rank: P, Q, T</span><span class="tag">MF19</span>
+      $$\begin{aligned}P&=\textstyle\sum\text{ranks of + differences}\\ Q&=\textstyle\sum\text{ranks of }-\text{ differences}\\ T&=\text{smaller of }P,\,Q\end{aligned}$$
+      <p class="note">Rank sizes |difference|, smallest = 1. Reject H₀ ⇔ $T\le$ table value (MF19, row $n$, $n\le20$).
+        Check ★ $P+Q=\frac12n(n+1)$.</p>
+    </div>
+  </div>
+
+  <div class="item" id="F3">
+    <span class="id">F3</span>
+    <div>
+      <span class="name">Wilcoxon rank-sum: $R_m$, W</span><span class="tag">MF19</span>
+      $$\begin{aligned}R_m&=\textstyle\sum\text{ranks of smaller sample (size }m)\\ W&=\text{smaller of }R_m,\ \ m(n+m+1)-R_m\end{aligned}$$
+      <p class="note">Rank both samples together, smallest = 1. Reject H₀ ⇔ $W\le$ table value (MF19, block $m$, row $n$, up to 10 each).
+        Check ★ all ranks add to $\frac12(m+n)(m+n+1)$.</p>
+    </div>
+  </div>
+
+  <div class="item nomf" id="F4">
+    <span class="id">F4</span>
+    <div>
+      <span class="name">Normal approximation, big samples</span>
+      <div class="hl">$$z=\frac{(T\text{ or }W)+0.5-\text{mean}}{\sqrt{\text{variance}}}$$</div>
+      <p class="note">Mean and variance are in MF19, under each table:</p>
+      <p class="note">Signed-rank, $n>20$: mean $\frac14n(n+1)$, variance $\frac1{24}n(n+1)(2n+1)$.<br>
+        Rank-sum, a sample over 10: mean $\frac12m(m+n+1)$, variance $\frac1{12}mn(m+n+1)$.</p>
+      <p class="note">$+0.5$ = continuity correction, needed for full marks. $T$, $W$ are the smaller sums ⇒ $z<0$ ⇒ compare with −(critical $z$).</p>
+      <div class="word">
+        <p>z = (smaller sum + 0.5 − mean) ÷ sd.</p>
+        <p>+0.5: sums are whole numbers, normal is smooth ⇒ stretch half a step toward the mean.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="item nomf" id="F5">
+    <span class="id">F5</span>
+    <div>
+      <span class="name">Which test, assumptions</span>
+      <div class="hl lines">
+        <p><span>Sign test: no assumption about shape.</span></p>
+        <p><span>Wilcoxon signed-rank: population (of differences) symmetric about its median.</span></p>
+        <p><span>Rank-sum: two independent samples, distributions of similar shape.</span></p>
+      </div>
+      <p class="note">Wilcoxon better than sign: uses size of differences, not just sign. Non-parametric instead of $t$: population (of differences) not known to be normal.</p>
+      <div class="pick-wrap"><table class="pick">
+        <thead><tr><th>Data</th><th>Normal</th><th>Not known normal</th></tr></thead>
+        <tbody>
+          <tr><th>One sample</th><td><a href="4-2-inference.html#S1">one-sample $t$</a></td><td>symmetric ⇒ <a href="#S2">signed-rank</a>; if not, <a href="#S1">sign</a></td></tr>
+          <tr><th>Pairs (same subject twice, or matched)</th><td><a href="4-2-inference.html#S2">paired $t$</a></td><td>differences symmetric ⇒ <a href="#S2">signed-rank</a>; if not, <a href="#S1">sign</a></td></tr>
+          <tr><th>Two separate samples</th><td>equal variances ⇒ <a href="4-2-inference.html#S3">two-sample $t$</a></td><td><a href="#S4">rank-sum</a>; both large ⇒ <a href="4-2-inference.html#S4">normal</a></td></tr>
+          <tr><th>Counts</th><td colspan="2"><a href="4-3-chi-squared.html#S2">goodness of fit</a> (one list), <a href="4-3-chi-squared.html#S3">independence</a> (two-way table)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="word">
+        <p>Learn it. Mark-scheme words:</p>
+        <ul>
+          <li>Wilcoxon assumption: "population (of differences) is symmetric about its median". Must say population or underlying distribution.</li>
+          <li>Rank-sum assumption: "underlying distributions have similar shape".</li>
+          <li>Why Wilcoxon over sign test: "takes magnitude of differences into account".</li>
+          <li>Why not $t$-test: "distribution of (differences) not known to be normal".</li>
+          <li>Why not Wilcoxon: data skewed / outliers ⇒ population may not be symmetric. Say it in context.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chip-formulas" class="store">
+  <div class="item nomf inline" id="Fsign">
+    <span class="id">B</span>
     <div>
       <span class="name">Sign test model</span>
       <div class="hl">$$X=\text{number of + signs}\ \sim\ \text{B}\!\left(n,\tfrac12\right)$$</div>
@@ -35,52 +105,6 @@
           <li>H₀: median difference 0 ⇒ half the population above, half below.</li>
           <li>Each difference independent, P(+) = ½ ⇒ count of +'s is binomial, $p=\frac12$.</li>
         </ol>
-      </div>
-    </div>
-  </div>
-
-  <div class="item" id="F3">
-    <span class="id">F3</span>
-    <div>
-      <span class="name">Wilcoxon signed-rank: P, Q, T</span><span class="tag">MF19</span>
-      $$\begin{aligned}P&=\textstyle\sum\text{ranks of + differences}\\ Q&=\textstyle\sum\text{ranks of }-\text{ differences}\\ T&=\text{smaller of }P,\,Q\end{aligned}$$
-      <p class="note">Rank sizes |difference|, smallest = 1. Reject H₀ ⇔ $T\le$ table value (MF19, row $n$, $n\le20$).
-        Check ★ $P+Q=\frac12n(n+1)$.</p>
-    </div>
-  </div>
-
-  <div class="item" id="F4">
-    <span class="id">F4</span>
-    <div>
-      <span class="name">Wilcoxon normal approximation ($n>20$)</span><span class="tag">MF19</span>
-      $$P,\,Q\ \approx\ \text{N}\!\left(\tfrac14n(n+1),\ \tfrac1{24}n(n+1)(2n+1)\right)$$
-      <div class="hl">$$z=\frac{T+0.5-\frac14n(n+1)}{\sqrt{\frac1{24}n(n+1)(2n+1)}}$$</div>
-      <p class="note">★ $+0.5$ = continuity correction, needed for full marks. $T$ is the smaller sum ⇒ $z<0$ ⇒ compare with −(critical $z$).</p>
-      <div class="word">
-        <p>z = (smaller sum + 0.5 − mean) ÷ sd. Mean and variance from MF19.</p>
-        <p>+0.5: sums are whole numbers, normal is smooth ⇒ stretch $T$ half a step toward the mean.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="item nomf" id="F5">
-    <span class="id">F5</span>
-    <div>
-      <span class="name">Which test, assumptions</span>
-      <div class="hl lines">
-        <p><span>Sign test: no assumption about shape.</span></p>
-        <p><span>Wilcoxon signed-rank: population (of differences) symmetric about its median.</span></p>
-        <p><span>Paired: same subject twice, or matched pairs. Single sample: one list vs given median.</span></p>
-      </div>
-      <p class="note">Wilcoxon better than sign: uses size of differences, not just sign. Non-parametric instead of $t$: population (of differences) not known to be normal.</p>
-      <div class="word">
-        <p>Learn it. Mark-scheme words:</p>
-        <ul>
-          <li>Wilcoxon assumption: "population (of differences) is symmetric about its median". Must say population or underlying distribution.</li>
-          <li>Why Wilcoxon over sign test: "takes magnitude of differences into account".</li>
-          <li>Why not $t$-test: "distribution of (differences) not known to be normal".</li>
-          <li>Why not Wilcoxon: data skewed / outliers ⇒ population may not be symmetric. Say it in context.</li>
-        </ul>
       </div>
     </div>
   </div>

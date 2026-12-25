@@ -79,6 +79,13 @@ h2 small { font-size: var(--s-0); font-weight: 400; color: var(--ink-2); }
   padding: 0 0.3rem; box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 
+/* which-test table */
+.pick-wrap { overflow-x: auto; margin-top: 0.5rem; }
+.pick { border-collapse: collapse; font-size: var(--s-0); }
+.pick :is(th, td) { text-align: left; vertical-align: top; padding: 0.3rem 0.9rem 0.3rem 0; border-top: 1px solid var(--rule); }
+.pick thead th { border-top: 0; color: var(--ink-2); font-weight: 400; }
+.pick tbody th { font-weight: 600; }
+
 /* skills */
 .uses { font-size: var(--s-0); color: var(--ink-2); margin-left: 0.4rem; font-weight: 400; }
 .uses a { color: var(--pen); }

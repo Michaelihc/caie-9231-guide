@@ -1,0 +1,132 @@
+<section id="skills">
+  <h2>Skills</h2>
+
+  <div class="item" id="S1">
+    <span class="id">S1</span>
+    <div>
+      <span class="name">One-sample $t$-test</span>
+      <p class="trigger"><b>When:</b> one small sample, normal, variance unknown, mean compared with a given number ("test whether the mean volume is less than 250 ml").</p>
+      <ol class="steps">
+        <li>Write <span class="fx" data-f="F1">H₀, H₁</span>.</li>
+        <li>$\bar x$ and <span class="fx" data-f="F2">$s^2$</span>.</li>
+        <li><span class="fx" data-f="F4">$t=\dfrac{\bar x-\mu_0}{s/\sqrt n}$</span>.</li>
+        <li>MF19 $t$ table: row $\nu=n-1$, <span class="fx" data-f="F5">column $p$</span>.</li>
+        <li>$t$ further out than critical value, on H₁'s side (2-tail: either side) ⇒ reject H₀. <span class="fx" data-f="F1">Conclusion in context</span>.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>Find range of $k$ or $\bar x$ for a given conclusion</summary>
+          <ul>
+            <li>Put unknown in $t$. Reject ⇒ $t$ beyond critical value; accept ⇒ not beyond. Solve the inequality.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="item" id="S2">
+    <span class="id">S2</span>
+    <div>
+      <span class="name">Paired $t$-test</span>
+      <p class="trigger"><b>When:</b> two values per subject (before and after, two puzzles per child), differences normal.</p>
+      <ol class="steps">
+        <li>Subtract, same way round for every pair. Now one list of differences.</li>
+        <li>Do <a href="#S1">S1</a> on the differences. $n$ = number of <b>pairs</b>.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>"Reduced by at least / more than 5"</summary>
+          <ul>
+            <li>H₀: $\mu_d=5$, H₁: $\mu_d>5$, difference = before − after. Top of $t$ is $\bar d-5$.</li>
+          </ul>
+        </details>
+        <details><summary>Why paired $t$ may not be suitable</summary>
+          <ul>
+            <li>"Population of differences may not be normally distributed" ⇒ use Wilcoxon matched-pairs or paired sign test.</li>
+            <li>Two lists come from different subjects ⇒ nothing to pair.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="item" id="S3">
+    <span class="id">S3</span>
+    <div>
+      <span class="name">Two-sample $t$-test</span>
+      <p class="trigger"><b>When:</b> two separate small samples, both normal, equal variances ("assume equal variances", "same variance").</p>
+      <ol class="steps">
+        <li>Write <span class="fx" data-f="F1">H₀, H₁</span>.</li>
+        <li>Both means, then <span class="fx" data-f="F3">pooled $s^2$</span>.</li>
+        <li><span class="fx" data-f="F4">$t=\dfrac{\bar x_1-\bar x_2}{s\sqrt{\frac1{n_1}+\frac1{n_2}}}$</span>.</li>
+        <li>MF19 $t$ table: row $\nu=n_1+n_2-2$, <span class="fx" data-f="F5">column $p$</span>.</li>
+        <li>Compare and conclude as <a href="#S1">S1</a>.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>H₀ difference not 0 ("more than 0.3 higher")</summary>
+          <ul>
+            <li>H₀: $\mu_1-\mu_2=0.3$. Top becomes $(\bar x_1-\bar x_2)-0.3$. Same for paired and normal.</li>
+          </ul>
+        </details>
+        <details><summary>Asked to state assumptions</summary>
+          <ul>
+            <li>Not told normal or equal variances ⇒ say you assume <span class="fx" data-f="F7">both</span>.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="item" id="S4">
+    <span class="id">S4</span>
+    <div>
+      <span class="name">Two-sample normal test</span>
+      <p class="trigger"><b>When:</b> two separate <b>large</b> samples (e.g. 60 and 50), or population variances known.</p>
+      <ol class="steps">
+        <li>Write <span class="fx" data-f="F1">H₀, H₁</span>.</li>
+        <li>Each sample: mean and own $s^2$ (<span class="fx" data-f="F2">MF19</span>). Do not pool.</li>
+        <li><span class="fx" data-f="F4">$z=\dfrac{\bar x_1-\bar x_2}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}$</span>.</li>
+        <li>Critical $z$: <span class="fx" data-f="F5">column $p$</span>. No $\nu$.</li>
+        <li>Compare and conclude as <a href="#S1">S1</a>.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>Find set of α that gives evidence</summary>
+          <ul>
+            <li>H₁ says &gt; ⇒ tail area $1-\Phi(z)$. &lt; ⇒ $\Phi(z)$. ≠ ⇒ $2(1-\Phi(|z|))$. Keep sign of $z$.</li>
+            <li>Evidence when α is at least that, as a %.</li>
+          </ul>
+        </details>
+        <details><summary>H₀ difference not 0</summary>
+          <ul>
+            <li>Top is $(\bar x_1-\bar x_2)$ − that difference, as in <a href="#S3">S3</a>.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="item" id="S5">
+    <span class="id">S5</span>
+    <div>
+      <span class="name">Confidence interval</span>
+      <p class="trigger"><b>When:</b> "Find a 95% confidence interval for the population mean / difference between the population means".</p>
+      <ol class="steps">
+        <li>Choose by <span class="fx" data-f="F7">same rules as the tests</span>: one sample or paired $t$, two-sample $t$ (pooled), or normal.</li>
+        <li>Estimate = $\bar x$, $\bar d$ or $\bar x_1-\bar x_2$. Standard error = <span class="fx" data-f="F4">bottom of matching fraction</span>.</li>
+        <li>Critical value: <span class="fx" data-f="F5">95% ⇒ $p=0.975$</span>, same $\nu$ as the test.</li>
+        <li><span class="fx" data-f="F6">Estimate ± critical value × standard error</span>.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>Interval given, find $\bar x$, $s$, $\sum x$ or $\sum x^2$</summary>
+          <ul>
+            <li>$\bar x$ = middle ⇒ $\sum x=n\bar x$.</li>
+            <li>Half-width = critical value × $\frac{s}{\sqrt n}$ ⇒ $s$. Then <span class="fx" data-f="F2">$s^2$ formula</span> backwards ⇒ $\sum x^2$.</li>
+          </ul>
+        </details>
+        <details><summary>Use interval to decide a test</summary>
+          <ul>
+            <li>H₀ value (0 for a difference) <b>inside</b> 95% interval ⇒ accept H₀ in 5% 2-tail test. Outside ⇒ reject.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
