@@ -1,31 +1,34 @@
   <details class="card" id="which" name="card">
-    <summary><b>Which test is it?</b> <span>Match the words in the question</span></summary>
+    <summary><b>Which test is it?</b> <span>Picture chart</span></summary>
     <div class="body">
-      <div class="flow">
-        <div class="ask"><p><b>1. Does it say one of these?</b></p>
-          <p class="yes">"goodness of fit" <a href="4-3-chi-squared.html#S2">Goodness of fit</a></p>
-          <p class="yes">"independent of" or "independence" <a href="4-3-chi-squared.html#S3">Independence</a></p>
-          <p class="yes">"signed-rank" <a href="4-4-non-parametric.html#S2">Wilcoxon signed-rank</a></p>
-          <p class="yes">"rank-sum" <a href="4-4-non-parametric.html#S3">Wilcoxon rank-sum</a></p>
-          <p class="yes">"sign test" <a href="4-4-non-parametric.html#S1">Sign test</a></p></div>
-        <p class="no">None of them? Then it is about a mean. Look at the data.</p>
-        <div class="ask"><p><b>2. Two rows for the same people, or for pairs?</b></p>
-          <table class="mini"><tr><th>Student</th><td>A</td><td>B</td><td>C</td></tr><tr><th>Before</th><td>65</td><td>58</td><td>71</td></tr><tr><th>After</th><td>62</td><td>59</td><td>66</td></tr></table>
-          <p class="yes">Yes <a href="4-2-inference.html#S2">Paired t</a></p></div>
-        <p class="no">No</p>
-        <div class="ask"><p><b>3. Only one sample?</b></p>
-          <p class="say">"a random sample of 10 trees"</p>
-          <p class="yes">Yes <a href="4-2-inference.html#S1">One-sample t</a></p></div>
-        <p class="no">No, two samples</p>
-        <div class="ask"><p><b>4. How big are the two samples?</b></p>
-          <p class="say">"a random sample of 50 … a random sample of 40"</p>
-          <p class="yes">Big <a href="4-2-inference.html#S4">Two-sample normal, z</a></p>
-          <p class="say">"10 students from school X and 8 students … from school Y"</p>
-          <p class="yes">Small <a href="4-2-inference.html#S3">Two-sample t</a></p></div>
+      <p><b>Pick your column. Then go down to the row that is true.</b></p>
+      <div class="map">
+        <div class="shape"><svg viewBox="0 0 90 56" role="img" aria-label="one group of dots"><circle class="a" cx="25" cy="20" r="5"/><circle class="a" cx="45" cy="20" r="5"/><circle class="a" cx="65" cy="20" r="5"/><circle class="a" cx="35" cy="38" r="5"/><circle class="a" cx="55" cy="38" r="5"/></svg><b>One group</b></div>
+        <div class="shape"><svg viewBox="0 0 90 56" role="img" aria-label="pairs of dots joined by lines"><path d="M18 14V42"/><circle class="a" cx="18" cy="14" r="5"/><circle class="b" cx="18" cy="42" r="5"/><path d="M36 14V42"/><circle class="a" cx="36" cy="14" r="5"/><circle class="b" cx="36" cy="42" r="5"/><path d="M54 14V42"/><circle class="a" cx="54" cy="14" r="5"/><circle class="b" cx="54" cy="42" r="5"/><path d="M72 14V42"/><circle class="a" cx="72" cy="14" r="5"/><circle class="b" cx="72" cy="42" r="5"/></svg><b>Same people twice</b></div>
+        <div class="shape"><svg viewBox="0 0 90 56" role="img" aria-label="two separate groups of dots"><circle class="a" cx="12" cy="18" r="5"/><circle class="a" cx="28" cy="18" r="5"/><circle class="a" cx="12" cy="36" r="5"/><circle class="a" cx="28" cy="36" r="5"/><path d="M45 6V50" stroke-dasharray="4 4"/><circle class="b" cx="62" cy="18" r="5"/><circle class="b" cx="78" cy="18" r="5"/><circle class="b" cx="70" cy="36" r="5"/></svg><b>Two separate groups</b></div>
+        <p class="band"><b>Normal</b> It says "normally distributed" or "mean"</p>
+        <a class="t" href="4-2-inference.html#S1">One-sample&nbsp;t</a>
+        <a class="t" href="4-2-inference.html#S2">Paired t</a>
+        <div><a class="t" href="4-2-inference.html#S3">Two-sample&nbsp;t<small>small groups</small></a><a class="t" href="4-2-inference.html#S4">Two-sample&nbsp;z<small>both over 30, any shape</small></a></div>
+        <p class="band"><b>Not known to be normal</b> Or it says "median"</p>
+        <a class="w" href="4-4-non-parametric.html#S2">Wilcoxon signed-rank</a>
+        <a class="w" href="4-4-non-parametric.html#S2">Wilcoxon signed-rank<small>matched-pairs</small></a>
+        <a class="w" href="4-4-non-parametric.html#S3">Wilcoxon rank-sum</a>
+        <p class="band"><b>Not symmetric either</b> Skewed, or has outliers</p>
+        <a class="s" href="4-4-non-parametric.html#S1">Sign test</a>
+        <a class="s" href="4-4-non-parametric.html#S1">Sign test<small>paired</small></a>
+        <span></span>
       </div>
-      <p><b>Big or small?</b> Over 30 is big. In past papers, big was always 35 or more and small was always 12 or fewer.</p>
-      <p><b>Double-check with the variances.</b> "Same population variance" means t. "You should not assume that the population variances … are equal" means z.</p>
-      <p><b>"Find a 95% confidence interval"?</b> Pick with steps 2 to 4, then use the <a href="4-2-inference.html#S5">interval card</a>.</p>
-      <p class="src">Based on 119 past paper questions, 2020 to 2026.</p>
+      <h3>Which Wilcoxon?</h3>
+      <p><b>Signed-rank:</b> you can subtract, so you get + and − signs.</p>
+      <p><b>Rank-sum:</b> two separate groups, nothing to subtract. Rank everyone together.</p>
+      <p>In past papers the question always named the Wilcoxon or sign test. If it names one, just use it.</p>
+      <h3>Counting how many instead?</h3>
+      <div class="map two">
+        <div class="shape"><svg viewBox="0 0 90 56" role="img" aria-label="bar chart of counts"><path d="M8 50H82"/><rect class="a" x="12" y="32" width="12" height="18"/><rect class="a" x="30" y="14" width="12" height="36"/><rect class="a" x="48" y="22" width="12" height="28"/><rect class="a" x="66" y="38" width="12" height="12"/></svg><b>One list of counts</b></div>
+        <div class="shape"><svg viewBox="0 0 90 56" role="img" aria-label="two-way table"><path d="M12 8H78V48H12ZM12 28H78M34 8V48M56 8V48"/></svg><b>Two-way table</b></div>
+        <a class="c" href="4-3-chi-squared.html#S2">Goodness of fit</a>
+        <a class="c" href="4-3-chi-squared.html#S3">Independence</a>
+      </div>
     </div>
   </details>

@@ -343,20 +343,23 @@ section.store { display: contents; }
 .look :is(th, td) { text-align: left; padding: 0.3rem 0.8rem 0.3rem 0; border-top: 1px solid var(--rule); }
 .look tr:first-child th { border-top: 0; color: var(--ink-2); font-weight: 400; }
 
-/* which-test flowchart: questions joined by a "no" line, answers inside the question box */
-.flow { display: grid; }
-.flow p { margin: 0; }
-.flow .ask { border: 1px solid var(--ink-2); border-radius: 8px; padding: 0.6rem 0.8rem; display: grid; gap: 0.35rem; }
-.flow .yes { color: var(--ink-2); }
-.flow .yes a::before { content: "→ "; }
-.flow .yes a { font-weight: 600; }
-.flow .no { position: relative; padding: 0.35rem 0 0.75rem 1.9rem; color: var(--ink-2); }
-.flow .no::before { content: ""; position: absolute; left: 1.2rem; top: 0; bottom: 0.3rem; border-left: 2px solid var(--ink-2); }
-.flow .no::after { content: ""; position: absolute; left: calc(1.2rem - 4px); bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--ink-2); border-bottom: 0; }
-.flow .say { font-style: italic; }
-.flow .mini { border-collapse: collapse; justify-self: start; font-size: var(--s-1); }
-.flow .mini :is(th, td) { border: 1px solid var(--rule); padding: 0.1rem 0.6rem; font-weight: 400; text-align: left; }
-.card .src { font-size: var(--s-0); color: var(--ink-2); }
+/* which-test picture chart: columns = shape of the data, rows = what you know. One colour per family of tests */
+.map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; --t: var(--pen); --w: #1f8a5b; --s: #b4632a; }
+.map.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (prefers-color-scheme: dark) { .map { --w: #5cc795; --s: #e39a62; } }
+.map .shape { display: grid; justify-items: center; align-content: start; text-align: center; line-height: 1.25; }
+.map svg { width: 100%; max-width: 7rem; fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.map svg .a { fill: var(--ink); stroke: none; }
+.map svg .b { fill: var(--paper); stroke: var(--ink); }
+.map .band { grid-column: 1 / -1; margin: 0.7rem 0 0; color: var(--ink-2); }
+.map .band b { color: var(--ink); margin-right: 0.4rem; }
+.map > div:not(.shape) { display: grid; gap: 0.5rem; }
+.map a { display: grid; place-content: center; text-align: center; min-height: 3.4rem; padding: 0.4rem 0.3rem; border: 2px solid var(--t); border-radius: 8px; color: var(--ink); font-weight: 600; line-height: 1.2; text-decoration: none; }
+.map a:hover { background: var(--paper); }
+.map a small { font-weight: 400; color: var(--ink-2); }
+.map a.w { border-color: var(--w); }
+.map a.s { border-color: var(--s); }
+.map a.c { border-color: var(--ink-2); }
 
 .focus .item { grid-template-columns: 1.6rem minmax(0, 1fr); padding-block: 0.9rem; }
 .focus .card .item:first-child { border-top: 0; padding-top: 0; }

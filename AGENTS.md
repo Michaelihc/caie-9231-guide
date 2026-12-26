@@ -141,7 +141,7 @@ Pick whichever is clearer for the reader; don't translate for the sake of it. Ad
 - List lives in `guide/units.json`. Unit with no source folder ⇒ builds as "not done" placeholder.
 - Done: FP1 1.6 vectors, FP2 2.2 matrices, FP2 2.6 differential equations.
 - Done, FS: all of 4.1–4.5. No "Watch it solved" / mega problems yet.
-  Chooser for which test to use (all 11) is one flowchart card, `guide/src/fs/_which.html`, put in 4.2, 4.3
+  Chooser for which test to use (all 11) is one picture chart card (columns = data shape, rows = what you know), `guide/src/fs/_which.html`, put in 4.2, 4.3
   and 4.4 with `{{which}}`. It matches the wording of 119 past
   paper questions: Wilcoxon, sign, fit and independence questions always name the test; only mean questions need choosing
   (two big samples were always 35+, small ones 12 or fewer). One big sample is 9709, never asked in 9231, so left out.
