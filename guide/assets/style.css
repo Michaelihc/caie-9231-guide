@@ -370,19 +370,25 @@ section.store { display: contents; }
 .map a.s[aria-current] { background: var(--s); border-color: var(--s); }
 .map a.c[aria-current] { background: var(--ink-2); border-color: var(--ink-2); }
 
-/* chart docked in the sidebar once a test is open (guide.js, from 760px) */
-.docked .shell { grid-template-columns: clamp(17rem, 32vw, 22rem) minmax(0, 42rem); gap: clamp(1.2rem, 3vw, 2.5rem); }
-.docked .side { position: sticky; top: 0; max-height: 100vh; border: 0; padding: 0.8rem 0.4rem 0.8rem 0; }
-.docked #which { display: none; }
-.docked #which + .card { margin-top: 0; }
-.dock h2 { color: var(--ink); font-weight: 700; margin: 0 0 0.6rem; }
-.dock .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; line-height: 1.3; padding-bottom: 0.8rem; margin-bottom: 0.8rem; border-bottom: 1px solid var(--rule); }
-.dock :is(p, h3) { margin: 0; font-size: inherit; }
-.dock .map { gap: 0.35rem; }
-.dock .map svg { max-width: 4.6rem; }
-.dock .map .band { margin-top: 0.35rem; }
-.dock .map > div:not(.shape) { gap: 0.35rem; }
-.dock .map a { min-height: 2.5rem; padding: 0.25rem 0.2rem; }
+/* units with a chart: the chart is the sidebar, the page shows only the chosen test */
+.js .charted .card[name]:not([open]) { display: none; }
+.charted .card[name] { margin-top: 0; }
+.charted .card[name] > summary { cursor: default; padding-right: 1.1rem; }
+.charted .card[name] > summary::before { content: none; }
+.chart h2 { color: var(--ink); font-weight: 700; margin: 0; }
+.chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; line-height: 1.3; padding-bottom: 0.8rem; margin-bottom: 0.8rem; border-bottom: 1px solid var(--rule); }
+.chart p { margin: 0; }
+.chart .map { gap: 0.35rem; }
+.chart .map svg { max-width: 4.6rem; }
+.chart .map .band { margin-top: 0.35rem; }
+.chart .map > div:not(.shape) { gap: 0.35rem; }
+.chart .map a { min-height: 2.5rem; padding: 0.25rem 0.2rem; }
+@media (min-width: 760px) {
+  .charted .shell { grid-template-columns: clamp(17rem, 32vw, 22rem) minmax(0, 42rem); gap: clamp(1.2rem, 3vw, 2.5rem); }
+  .charted .side { position: sticky; top: 0; max-height: 100vh; border: 0; padding: 0.8rem 0.4rem 0.8rem 0; }
+  .charted .card[name] { scroll-margin-top: 100vh; } /* links to a test land at the page top */
+  .back-btn.to-chart { display: none; }
+}
 
 .focus .item { grid-template-columns: 1.6rem minmax(0, 1fr); padding-block: 0.9rem; }
 .focus .card .item:first-child { border-top: 0; padding-top: 0; }

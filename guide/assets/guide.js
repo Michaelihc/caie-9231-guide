@@ -165,45 +165,27 @@ if (formulas.length) {
 //   ret = where to return to on this entry, from = label for the Back button.
 const cards = [...document.querySelectorAll(".card")];
 if (cards.length) {
-  const CHART = "Back to chart";
-  let restoring = false;
+  let restoring = false, printing = false;
+  // Pages with a chart in the sidebar ("menu" in units.json): the chart is the only menu. One question card shows
+  // at a time, always at the top, and it cannot be closed.
+  const chart = document.querySelector(".chart");
+  const questions = chart ? cards.filter((c) => c.getAttribute("name")) : [];
+  const syncChart = () => {
+    if (!chart || printing) return;
+    if (!questions.some((c) => c.open)) questions[0].open = true;
+    chart.querySelectorAll("a").forEach((a) => {
+      const here = a.pathname === location.pathname && questions.some((c) => c.open && `#${c.id}` === a.hash);
+      if (here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  };
   const openUp = (el) => { for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; };
   const reveal = (id) => {
     const el = id && document.getElementById(id);
     if (!el) return;
     openUp(el);
-    syncDock();
+    syncChart();
     requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
   };
-
-  // Which-test chart: once a question card opens, the chart moves into the sidebar and stays there.
-  // It goes back into its card when that card opens again, or when the window is too narrow.
-  const which = document.getElementById("which"), chart = which?.querySelector(".body");
-  const side = document.querySelector(".side"), units = side?.querySelector(".side-fold");
-  const wide = matchMedia("(min-width: 760px)");
-  let picked = false, printing = false;
-  const dock = document.createElement("section");
-  dock.className = "dock";
-  dock.innerHTML = "<h2>Which test is it?</h2>";
-  const syncDock = (allow = true) => {
-    if (!chart) return;
-    const now = cards.filter((c) => c.open && c.getAttribute("name"));
-    if (which.open) picked = false;
-    else if (now.length) picked = true;
-    const on = allow && picked && wide.matches;
-    if (on !== document.body.classList.contains("docked")) {
-      document.body.classList.toggle("docked", on);
-      if (on) { dock.append(chart); side.prepend(dock); units.open = false; }
-      else { which.append(chart); dock.remove(); units.open = innerWidth > 900; }
-    }
-    chart.querySelectorAll("a").forEach((a) => {
-      const here = a.pathname === location.pathname && now.some((c) => `#${c.id}` === a.hash);
-      if (here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-    });
-    showBack();
-  };
-  wide.addEventListener("change", () => syncDock());
-
   const back = document.createElement("button");
   back.type = "button";
   back.className = "back-btn";
@@ -211,21 +193,25 @@ if (cards.length) {
   document.body.append(back);
   const showBack = () => {
     const from = history.state?.from;
-    back.hidden = !from || (from === CHART && document.body.classList.contains("docked")); // chart is in view already
+    back.hidden = !from;
+    back.classList.toggle("to-chart", from === "Back to chart");
     back.textContent = from ? `← ${from}` : "";
   };
   const restore = ({ open, y }) => {
     restoring = true;
     cards.forEach((c) => { c.open = open.includes(c.id); });
-    picked = false;
-    syncDock();
+    syncChart();
     setTimeout(() => { scrollTo(0, y); restoring = false; }, 60);
   };
 
-  cards.forEach((c) => {
+  questions.forEach((c) => {
+    const title = c.querySelector("summary");
+    title.tabIndex = -1;
+    title.addEventListener("click", (e) => e.preventDefault());
+  });
+  cards.filter((c) => !questions.includes(c)).forEach((c) => {
     // opening one card closes another above it, which would push the new one off screen
     c.addEventListener("toggle", () => {
-      if (!printing) syncDock();
       if (!restoring && c.open && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: "start" });
     });
     // closing from the pinned title: stay at the card
@@ -235,10 +221,10 @@ if (cards.length) {
   });
 
   document.addEventListener("click", (e) => {
-    const a = e.target.closest("main section a[href], .dock a[href]");
+    const a = e.target.closest("main section a[href], .chart a[href]");
     if (!a?.hash || a.origin !== location.origin || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const card = a.closest(".card"), step = a.closest(".moves > li");
-    const name = card?.id === "which" || a.closest(".dock") ? CHART
+    const name = a.closest(".chart") ? "Back to chart"
       : step ? `Back to step ${[...step.parentElement.children].indexOf(step) + 1}` : "Back";
     history.replaceState({ ...history.state, ret: { open: cards.filter((c) => c.open).map((c) => c.id), y: scrollY } }, "");
     if (a.pathname !== location.pathname) { sessionStorage.setItem("caie9231.from", name); return; }
@@ -257,10 +243,10 @@ if (cards.length) {
   sessionStorage.removeItem("caie9231.from");
   if (from && location.hash) history.replaceState({ from }, "");
   showBack();
-  syncDock();
+  syncChart();
   if (history.state?.ret && performance.getEntriesByType("navigation")[0]?.type === "back_forward") restore(history.state.ret);
   else if (location.hash) reveal(location.hash.slice(1));
   // print everything: exclusive cards must lose their shared name first
-  addEventListener("beforeprint", () => { printing = true; syncDock(false); cards.forEach((c) => { c._was = [c.open, c.getAttribute("name")]; c.removeAttribute("name"); c.open = true; }); });
-  addEventListener("afterprint", () => { cards.forEach((c) => { c.open = c._was[0]; if (c._was[1]) c.setAttribute("name", c._was[1]); }); setTimeout(() => { printing = false; syncDock(); }); });
+  addEventListener("beforeprint", () => { printing = true; cards.forEach((c) => { c._was = [c.open, c.getAttribute("name")]; c.removeAttribute("name"); c.open = true; }); });
+  addEventListener("afterprint", () => { cards.forEach((c) => { c.open = c._was[0]; if (c._was[1]) c.setAttribute("name", c._was[1]); }); printing = false; });
 }

@@ -120,7 +120,8 @@ const template = fs.readFileSync(G("template.html"), "utf8");
 function page({ title, depth, current, trail, content, pagerHtml = "" }) {
   return template
     .replace("{{title}}", esc(title))
-    .replace("{{cls}}", current?.part.layout ?? "")
+    .replace("{{cls}}", [current?.part.layout, current?.menu && "charted"].filter(Boolean).join(" "))
+    .replace("{{menu}}", () => (current?.menu ? fs.readFileSync(G("src", current.part.id, current.menu), "utf8") : ""))
     .replaceAll("{{root}}", rel(depth))
     .replace("{{nav}}", () => navHtml(current, depth))
     .replace("{{crumbs}}", () => crumbs(trail, depth))
@@ -155,8 +156,7 @@ for (const u of units) {
 </header>`;
   let body;
   if (u.done) {
-    const src = u.modules.map((f) => fs.readFileSync(f, "utf8")).join("\n")
-      .replace("{{which}}", () => fs.readFileSync(G("src/fs/_which.html"), "utf8")); // flowchart shared by the FS test units
+    const src = u.modules.map((f) => fs.readFileSync(f, "utf8")).join("\n");
     const where = path.relative(root, path.dirname(u.modules[0]));
     body = head + renderMath(focus ? "" : jumpIndex(src), where) + renderMath(src, where);
   } else {
