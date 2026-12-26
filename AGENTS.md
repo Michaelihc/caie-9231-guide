@@ -160,6 +160,8 @@ edge-case markup rules above; the syllabus/paper rule still holds.
   is not in MF19, `fm given` what is. So no Word equation or Settle on these pages.
 - Full, short sentences. No ⇒ chains.
 - Help cards have no `name`, so the test card stays open. guide.js shows a fixed Back button after any card link.
+- Which-test chart (`_which.html`): once a question card opens, guide.js moves it to the sidebar (from 760px wide) and
+  highlights the open test. Narrower screens keep it in its card, with the Back button.
 - Every card id is a link target; links open the card.
 
 ## Workflow per unit
