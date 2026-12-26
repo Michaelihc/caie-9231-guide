@@ -79,12 +79,8 @@ h2 small { font-size: var(--s-0); font-weight: 400; color: var(--ink-2); }
   padding: 0 0.3rem; box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 
-/* which-test table */
-.pick-wrap { overflow-x: auto; margin-top: 0.5rem; }
-.pick { border-collapse: collapse; font-size: var(--s-0); }
-.pick :is(th, td) { text-align: left; vertical-align: top; padding: 0.3rem 0.9rem 0.3rem 0; border-top: 1px solid var(--rule); }
-.pick thead th { border-top: 0; color: var(--ink-2); font-weight: 400; }
-.pick tbody th { font-weight: 600; }
+.fx[aria-expanded="true"] > .fx-tip { display: none !important; }
+[hidden] { display: none !important; }
 
 /* skills */
 .uses { font-size: var(--s-0); color: var(--ink-2); margin-left: 0.4rem; font-weight: 400; }
@@ -245,7 +241,7 @@ code { font-size: 0.9em; }
 /* skill trigger: what the question looks like */
 .trigger { margin: 0.25rem 0 0.1rem; font-size: var(--s-0); color: var(--ink-2); }
 .trigger b { color: var(--pen); font-weight: 600; }
-.fx[aria-expanded="true"] > .fx-tip { display: none !important; }
+.fx[aria-expanded="true"] > .fx-tip { display: none; }
 
 /* unit whose formulas live only as chips: hide the store section */
 section.store { display: contents; }
@@ -284,6 +280,80 @@ section.store { display: contents; }
 .solve-steps .w { display: block; color: var(--ink-2); font-size: var(--s-0); }
 
 /* author display rules must not override the hidden attribute */
-[hidden] { display: none !important; }
+[hidden] { display: none; }
 .solve-warm { position: absolute; visibility: hidden; pointer-events: none; left: 0; top: 0; height: 0; overflow: hidden; }
 .solve-line.pass { opacity: 0.26; transition-duration: 0.2s; }
+
+/* ---- focus layout (part "layout": "focus" in units.json): one card open at a time ---- */
+.focus { line-height: 1.6; }
+.focus main { max-width: 42rem; gap: 2.4rem; }
+.focus .crumbs { display: none; }
+.focus .top { border: 0; padding: 0; }
+.focus h2 { font-size: var(--s-1); font-weight: 600; color: var(--ink-2); margin-bottom: 0.7rem; }
+.focus .nav-head.other { font-weight: 400; color: var(--ink-2); }
+.focus .nav-part { margin-bottom: 0.6rem; }
+.focus :is(.intro, .moves, .extra ul), .card > .body { grid-template-columns: minmax(0, 1fr); }
+.focus .intro { margin-top: -1.4rem; display: grid; gap: 0.6rem; }
+.focus .intro p { margin: 0; }
+.focus .big { font-size: 1.35rem; line-height: 1.35; text-wrap: balance; }
+
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; scroll-margin-top: 1rem; }
+.card + .card { margin-top: 0.6rem; }
+.card > summary { padding: 0.85rem 1.1rem; display: grid; gap: 0.05rem; border-radius: 10px; }
+.card > summary { position: relative; padding-right: 2.8rem; }
+.card > summary::before, .card[open] > summary::before {
+  content: ""; position: absolute; right: 1.3rem; top: 50%; width: 0.5rem; height: 0.5rem; margin-top: -0.4rem;
+  border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.card[open] > summary::before { transform: translateY(0.25rem) rotate(225deg); }
+.card > summary b { font-size: 1.15rem; font-weight: 600; }
+.card > summary span:not(.katex, .katex *) { color: var(--ink-2); }
+.card > summary:hover b { color: var(--pen); }
+.card.small > summary { padding-block: 0.6rem; }
+.card.small > summary b { font-size: var(--s-1); }
+.card[open] { border-color: var(--pen); }
+.card[open] > summary b { color: var(--pen); }
+.card > .body { padding: 0 1.1rem 1.1rem; display: grid; gap: 0.8rem; }
+.card .body > p { margin: 0; }
+.back-btn { justify-self: start; font: inherit; color: var(--paper); background: var(--pen); border: 0; border-radius: 6px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.card h3 { font-size: var(--s-1); margin: 0.4rem 0 -0.5rem; }
+
+.moves { list-style: none; margin: 0.2rem 0 0; padding: 0; counter-reset: move; display: grid; gap: 1.25rem; }
+.moves > li { counter-increment: move; position: relative; padding-left: 2.4rem; }
+.moves > li::before {
+  content: counter(move); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; line-height: 1.6rem;
+  text-align: center; border-radius: 50%; background: var(--pen); color: var(--paper); font-weight: 700; font-size: var(--s-0);
+}
+.moves p { margin: 0.2rem 0 0; }
+
+/* formula inside a step. learn = not in MF19 (the only yellow thing), given = in MF19 */
+.fm { margin-top: 0.45rem; padding: 0.35rem 0.8rem; border-left: 4px solid var(--rule); background: var(--paper); border-radius: 0 6px 6px 0; }
+.fm > p { margin: 0.2rem 0; }
+.fm.learn { border-left-color: var(--hl-mark); }
+.fm.learn::after, .fm.given::after { display: block; font-size: var(--s-0); color: var(--ink-2); }
+.fm.learn::after { content: "★ Learn this"; }
+.fm.given::after { content: "In MF19"; }
+.focus { --hl-mark: #e2b800; }
+
+.extra { border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.extra > summary { color: var(--ink-2); }
+.extra ul { margin: 0.5rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+.look { border-collapse: collapse; width: 100%; max-width: 24rem; }
+.look :is(th, td) { text-align: left; padding: 0.3rem 0.8rem 0.3rem 0; border-top: 1px solid var(--rule); }
+.look tr:first-child th { border-top: 0; color: var(--ink-2); font-weight: 400; }
+.pick { list-style: none; margin: 0; padding: 0; }
+.pick li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.3rem; border-top: 1px solid var(--rule); color: var(--ink-2); }
+.pick a { text-align: right; }
+.next-help { margin: 0.9rem 0 0; }
+
+.focus .item { grid-template-columns: 1.6rem minmax(0, 1fr); padding-block: 0.9rem; }
+.focus .card .item:first-child { border-top: 0; padding-top: 0; }
+.focus .nomf .name::before { content: none; }
+.focus .nomf .hl { background: none; color: inherit; padding: 0 4px 0 0; }
+.focus .more-btn, .focus .settle-btn { border: 0; background: none; padding: 0; color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; border-radius: 2px; }
+.focus .more-btn[aria-expanded="true"] { background: none; color: var(--pen); }
+.focus .more { gap: 1.1rem; }
+.focus .settled-box summary { font-size: var(--s-1); }
+/* long formulas wrap at = and − instead of scrolling */
+.focus .math-row :is(.katex-display, .katex, .katex-html) { white-space: normal; }

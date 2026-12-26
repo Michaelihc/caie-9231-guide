@@ -159,3 +159,44 @@ if (formulas.length) {
   refresh();
   if (location.hash) openFor(location.hash.slice(1));
 }
+
+// ---- Focus layout: cards. Links open the card they point at; the opened card stays in view.
+const cards = [...document.querySelectorAll(".card")];
+if (cards.length) {
+  const reveal = (id) => {
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+  };
+  // opening one card closes another above it, which would push the new one off screen
+  cards.forEach((c) => c.addEventListener("toggle", () => {
+    if (c.open && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: "start" });
+  }));
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('main a[href^="#"]');
+    if (!a) return;
+    setTimeout(() => reveal(a.hash.slice(1)));
+    // helper card opened from a step: offer the way back
+    const help = document.getElementById(a.hash.slice(1)), step = a.closest(".moves > li");
+    if (!help?.matches(".card.small") || !step || help.contains(step)) return;
+    help.querySelector(".back-btn")?.remove();
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "back-btn";
+    back.textContent = `Back to step ${[...step.parentElement.children].indexOf(step) + 1}`;
+    back.addEventListener("click", () => {
+      help.open = false;
+      back.remove();
+      step.closest(".card").open = true;
+      step.scrollIntoView({ block: "center" });
+      a.focus({ preventScroll: true });
+    });
+    help.querySelector(".body").append(back);
+  });
+  addEventListener("hashchange", () => reveal(location.hash.slice(1)));
+  if (location.hash) reveal(location.hash.slice(1));
+  // print everything: exclusive cards must lose their shared name first
+  addEventListener("beforeprint", () => cards.forEach((c) => { c._was = [c.open, c.getAttribute("name")]; c.removeAttribute("name"); c.open = true; }));
+  addEventListener("afterprint", () => cards.forEach((c) => { c.open = c._was[0]; if (c._was[1]) c.setAttribute("name", c._was[1]); }));
+}

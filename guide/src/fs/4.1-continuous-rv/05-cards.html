@@ -1,0 +1,126 @@
+<section class="intro">
+  <p class="big">Probability is area under a curve.</p>
+  <p>$f$ (the PDF) is the curve. $F$ (the CDF) is the area so far, going from 0 up to 1.</p>
+  <div class="fm learn"><p>Integrate $f$ to get $F$. Differentiate $F$ to get $f$.</p></div>
+</section>
+
+<section>
+  <h2>What does it ask for?</h2>
+
+  <details class="card" id="S1" name="card">
+    <summary><b>"Find $k$"</b> <span>a letter in the function</span></summary>
+    <div class="body">
+      <p>The total area must be 1. That gives you an equation.</p>
+      <ol class="moves">
+        <li><b>Integrate each piece</b> over its own range.</li>
+        <li><b>Add them up and set it equal to 1.</b></li>
+        <li><b>Solve for $k$.</b></li>
+      </ol>
+      <details class="extra"><summary>Harder versions</summary>
+        <ul>
+          <li><b>Given $F$ instead.</b> $F$ = 0 at the left end and 1 at the right end. Pieces match where they meet.</li>
+          <li><b>More than one letter.</b> You need more equations. Use a given mean or probability, or the graph joining up if the diagram shows it.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S2" name="card">
+    <summary><b>"Find the CDF"</b> <span>cumulative distribution function</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>First piece:</b> integrate $f$ from the left end up to $x$.</li>
+        <li><b>Next piece:</b> start with the area you already have. Add the integral from the join up to $x$.</li>
+        <li><b>Check:</b> the pieces match at the join, and the last one ends at 1.</li>
+        <li><b>Write all of it.</b>
+          <p>0 before the range, then each piece with its range, then 1 after. You lose the mark without the 0 and the 1.</p></li>
+      </ol>
+      <details class="extra"><summary>Harder versions</summary>
+        <ul>
+          <li><b>Go back from $F$ to $f$.</b> Differentiate each piece, keep its range, and write "0 otherwise".</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S6" name="card">
+    <summary><b>"Sketch the PDF"</b> <span>draw $f$</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Make sure you have $f$.</b>
+          <p>Given $F$? Differentiate it first.</p></li>
+        <li><b>Draw each piece only over its own range.</b>
+          <p>Pieces of $f$ can jump. They don't have to meet.</p></li>
+        <li><b>Label the ends, the joins and their heights.</b></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="card" id="S3" name="card">
+    <summary><b>"Find the median"</b> <span>or quartiles, or a percentile</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Pick your target area.</b>
+          <p>Median 0.5. Quartiles 0.25 and 0.75. 40th percentile 0.4.</p></li>
+        <li><b>Find which piece it lands in.</b>
+          <p>Work out $F$ at each join and see where the target fits.</p></li>
+        <li><b>Set that piece of $F$ equal to the target and solve.</b></li>
+        <li><b>Keep the answer that is inside that piece's range.</b></li>
+      </ol>
+      <details class="extra"><summary>Shortcut for the median of $X^2$ or $X^3$</summary>
+        <ul>
+          <li>Median of $Y$ = (median of $X$)³. This works for any percentile, if $Y$ always goes up when $X$ goes up. $X^2$ is fine when $X$ is never negative.</li>
+          <li>It does <b>not</b> work for the mean.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S4" name="card">
+    <summary><b>"Find E or Var"</b> <span>including things like $\text E(\sqrt X)$</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Make sure you have $f$.</b>
+          <p>Given $F$? Differentiate it first.</p></li>
+        <li><b>For the mean, multiply by $x$ and integrate.</b>
+          <div class="fm given">$$\text E(X)=\int x\,f(x)\,dx$$</div></li>
+        <li><b>For the variance, use $x^2$, then subtract the mean squared.</b>
+          <div class="fm given">$$\text{Var}(X)=\int x^2f(x)\,dx-\{\text E(X)\}^2$$</div></li>
+        <li><b>For anything else, multiply by that thing.</b>
+          <div class="fm learn">$$\text E\big(g(X)\big)=\int g(x)\,f(x)\,dx$$</div>
+          <p>So for $\text E(\sqrt X)$, multiply $f$ by $\sqrt x$.</p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>$\text E(\sqrt X)$ is <b>not</b> $\sqrt{\text E(X)}$.</li>
+          <li>$\text{Var}(\sqrt X)=\text E(X)-\{\text E(\sqrt X)\}^2$, because $(\sqrt X)^2=X$.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S5" name="card">
+    <summary><b>"$Y=X^2$. Find the PDF of $Y$"</b> <span>a new variable made from $X$</span></summary>
+    <div class="body">
+      <p>Never change the letter inside $f$. Always go through $F$.</p>
+      <ol class="moves">
+        <li><b>Get the CDF of $X$.</b> <a href="#S2">Show me how</a></li>
+        <li><b>Write $X$ in terms of $Y$.</b>
+          <p>$Y=X^2$ gives $X=\sqrt Y$.</p></li>
+        <li><b>Swap it into the CDF.</b>
+          <div class="fm learn">$$\text P(Y\le y)=\text P(X\le\sqrt y)=F(\sqrt y)$$</div></li>
+        <li><b>Change the range too.</b>
+          <p>Put each end through the function. $0\le x\le2$ becomes $0\le y\le4$.</p></li>
+        <li><b>Differentiate.</b>
+          <p>Write the new range and "0 otherwise".</p></li>
+      </ol>
+      <details class="extra"><summary>Harder versions</summary>
+        <ul>
+          <li><b>Only the CDF of $Y$ is asked for.</b> Stop before differentiating. Write 0 before the range and 1 after.</li>
+          <li><b>$Y$ goes down when $X$ goes up,</b> like $Y=10-X$. The sign flips and the two ends swap: $\text P(Y\le y)=\text P(X\ge10-y)=1-F(10-y)$.</li>
+          <li><b>$X$ can be negative and $Y=X^2$.</b> Use both sides: $F(\sqrt y)-F(-\sqrt y)$. The range starts at 0. For $-1\le x\le2$ there are two pieces: up to $y=1$ both sides count, after that $F(-\sqrt y)=0$.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+</section>

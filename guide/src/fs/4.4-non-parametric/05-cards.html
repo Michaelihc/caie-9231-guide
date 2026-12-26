@@ -1,0 +1,167 @@
+<section class="intro">
+  <p class="big">Can't say the data is normal? Test the median, using signs or ranks instead of the numbers.</p>
+  <p>Signs only ask "above or below?". Ranks also ask "by how much?", so they are stronger.</p>
+</section>
+
+<section>
+  <h2>What have you got?</h2>
+
+  <details class="card small" id="which">
+    <summary><b>Not sure which test?</b> <span>all 11, sorted</span></summary>
+    <div class="body">
+      <h3>Counting things</h3>
+      <ul class="pick">
+        <li>One list <a href="4-3-chi-squared.html#S2">Goodness of fit</a></li>
+        <li>Two-way table <a href="4-3-chi-squared.html#S3">Independence</a></li>
+      </ul>
+      <h3>One group</h3>
+      <ul class="pick">
+        <li>Normal <a href="4-2-inference.html#S1">One-sample t</a></li>
+        <li>Only symmetric <a href="#S2">Wilcoxon signed-rank</a></li>
+        <li>Nothing known <a href="#S1">Sign test</a></li>
+      </ul>
+      <h3>Pairs</h3>
+      <ul class="pick">
+        <li>Differences normal <a href="4-2-inference.html#S2">Paired t</a></li>
+        <li>Differences symmetric <a href="#S2">Wilcoxon matched-pairs</a></li>
+        <li>Nothing known <a href="#S1">Paired sign test</a></li>
+      </ul>
+      <h3>Two separate groups</h3>
+      <ul class="pick">
+        <li>Both big, or variances given <a href="4-2-inference.html#S4">Two-sample normal</a></li>
+        <li>Small, normal, equal variances <a href="4-2-inference.html#S3">Two-sample t</a></li>
+        <li>Small, not known normal <a href="#S3">Wilcoxon rank-sum</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="card" id="S1" name="card">
+    <summary><b>One group or pairs, nothing known</b> <span>Sign test</span></summary>
+    <div class="body">
+      <p>If H₀ is true, each sign is a coin flip. So count the signs like heads.</p>
+      <ol class="moves">
+        <li><b>Write H₀ and H₁.</b>
+          <p>H₀: population median = 250.<br>H₁: population median &lt; 250. <a href="#words">For pairs, and wording</a></p></li>
+        <li><b>Write a + or − for each one.</b>
+          <p>One group: value − claimed median. Pairs: second − first.</p></li>
+        <li><b>Pick a sign and count it.</b>
+          <p>One tail: the sign H₁ says should be rare. Two tails: whichever is rarer.</p></li>
+        <li><b>Find the probability of that count or fewer.</b>
+          <div class="fm learn">$$X\sim\text B\!\left(n,\tfrac12\right)$$</div>
+          <p>$n$ is how many signs you have. There is no table for this one.</p></li>
+        <li><b>Compare, then conclude.</b>
+          <p>One tail: is it below the level (5% is 0.05)? Reject H₀. Two tails: use half the level (0.025).</p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>It can disagree with Wilcoxon on the same data. That's fine: it ignores the sizes, so it is weaker.</li>
+          <li>"Comment on the experiment": everyone did A before B? Practice or tiredness could explain the change.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S2" name="card">
+    <summary><b>One group or pairs, symmetric</b> <span>Wilcoxon signed-rank (or matched-pairs) test</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Write H₀ and H₁.</b>
+          <p>H₀: population median = 250.<br>H₁: population median &lt; 250. <a href="#words">For pairs, and wording</a></p></li>
+        <li><b>Subtract.</b>
+          <p>One group: value − claimed median. Pairs: second − first.</p></li>
+        <li><b>Rank the sizes.</b>
+          <p>Ignore the signs. Smallest size is rank 1. Then put each sign back.</p></li>
+        <li><b>Add up the ranks for each sign.</b>
+          <div class="fm given">$$\begin{aligned}P&=\text{total of }{+}\text{ ranks}\\Q&=\text{total of }{-}\text{ ranks}\\T&=\text{the smaller one}\end{aligned}$$</div>
+          <p>Check: $P+Q=\frac12n(n+1)$.</p></li>
+        <li><b>Look up the critical value.</b>
+          <p>MF19 signed-rank table, row $n$. More than 20 values? <a href="#S4">Use the normal version</a></p></li>
+        <li><b>Compare, then conclude.</b>
+          <p><b>This one is backwards.</b> $T$ is <b>less than or equal to</b> the critical value? Reject H₀.</p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>One tail: the smaller total must belong to the sign H₁ says is rare. If not, accept H₀.</li>
+          <li>One list and one given median is <b>not</b> pairs. Subtract the median.</li>
+          <li>A data value gets corrected? Move its rank to the other total, pick the smaller again, compare again. If the order of sizes changed, rank again.</li>
+          <li>Find the least or greatest $T$ for a result: <a href="#S4">see the normal version</a>.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S3" name="card">
+    <summary><b>Two separate groups</b> <span>Wilcoxon rank-sum test</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Write H₀ and H₁.</b>
+          <p>H₀: population median of A = population median of B.<br>H₁: they are ≠ (or &lt;, or &gt;). <a href="#words">Wording</a></p></li>
+        <li><b>Put both groups in one list and rank it.</b>
+          <p>Smallest is rank 1. Keep track of who is in which group.</p></li>
+        <li><b>Add the ranks of the smaller group.</b>
+          <p>Call it $R_m$. $m$ is the size of that group, $n$ is the other. Same size? Pick either.</p></li>
+        <li><b>Find $W$.</b>
+          <div class="fm given">$$W=\text{smaller of }R_m\text{ and }m(n+m+1)-R_m$$</div></li>
+        <li><b>Look up the critical value.</b>
+          <p>MF19 rank-sum table, block $m$, row $n$. A group bigger than 10? <a href="#S4">Use the normal version</a></p></li>
+        <li><b>Compare, then conclude.</b>
+          <p><b>This one is backwards.</b> $W$ is <b>less than or equal to</b> the critical value? Reject H₀.</p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>One tail: the group H₁ says is lower must have the low ranks. If not, accept H₀.</li>
+          <li>Asked for an assumption: "the two distributions have a similar shape".</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S4" name="card">
+    <summary><b>Too big for the table</b> <span>Wilcoxon with a normal approximation</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Find $T$ or $W$ as usual.</b>
+          <p><a href="#S2">Signed-rank</a> or <a href="#S3">rank-sum</a>.</p></li>
+        <li><b>Copy the mean and variance from MF19.</b>
+          <p>They are under each Wilcoxon table.</p>
+          <div class="fm given"><p>Signed-rank</p>$$\tfrac14n(n+1),\quad\tfrac1{24}n(n+1)(2n+1)$$<p>Rank-sum</p>$$\tfrac12m(m+n+1),\quad\tfrac1{12}mn(m+n+1)$$</div></li>
+        <li><b>Find $z$.</b> Don't forget the 0.5.
+          <div class="fm learn">$$z=\frac{T+0.5-\text{mean}}{\sqrt{\text{variance}}}$$</div>
+          <p>Rank-sum: use $W$ in place of $T$.</p></li>
+        <li><b>Compare, then conclude.</b>
+          <p>$z$ is negative. Below −1.645 (5%, one tail) or −1.96 (5%, two tails)? Reject H₀. Other levels: <a href="4-2-inference.html#column">which column</a>, MF19 page 10.</p></li>
+      </ol>
+      <details class="extra"><summary>Harder versions</summary>
+        <ul>
+          <li><b>Find the least or greatest $T$.</b> Set $z$ equal to minus the critical value and solve for $T$. To accept H₀, round <b>up</b>. To reject, round <b>down</b>.</li>
+          <li><b>Rank total given for the bigger group.</b> $R_m=\frac12(m+n)(m+n+1)$ − that total.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Stuck on a step?</h2>
+
+  <details class="card small" id="words">
+    <summary><b>How do I word it?</b></summary>
+    <div class="body">
+      <p><b>Say "population median".</b> Never "mean", never $\mu$.</p>
+      <p><b>Pairs:</b> H₀: population median before = population median after. H₁: use ≠, &lt; or &gt;. Never ≥ or ≤.</p>
+      <p><b>Rejected H₀:</b> "There is sufficient evidence to suggest that …"</p>
+      <p><b>Accepted H₀:</b> "There is insufficient evidence to suggest that …"</p>
+      <p>Finish with what H₁ says, in the question's words. Never write "proves".</p>
+    </div>
+  </details>
+
+  <details class="card small" id="why">
+    <summary><b>"Give a reason why this test…"</b> <span>1-mark answers</span></summary>
+    <div class="body">
+      <p><b>Why not a $t$-test?</b> The population (of differences) is not known to be normal.</p>
+      <p><b>Why Wilcoxon, not a sign test?</b> It uses the size of the differences, not just the sign.</p>
+      <p><b>What does signed-rank assume?</b> The population (of differences) is symmetric about its median.</p>
+      <p><b>Why might signed-rank be wrong here?</b> The data is skewed or has outliers, so the population may not be symmetric.</p>
+    </div>
+  </details>
+</section>

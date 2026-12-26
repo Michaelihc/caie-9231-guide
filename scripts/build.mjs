@@ -63,8 +63,11 @@ for (const part of manifest.parts) {
 const rel = (depth) => "../".repeat(depth);
 
 function navHtml(current, depth) {
+  // focus layout: sidebar lists only the part you are in
+  const focus = current?.part.layout === "focus";
   return manifest.parts
     .map((part) => {
+      if (focus && part !== current.part) return `<div class="nav-part"><a class="nav-head other" href="${rel(depth)}${part.id}/index.html">${part.id.toUpperCase()} ${esc(part.title)}</a></div>`;
       const items = units
         .filter((u) => u.part === part)
         .map((u) => {
@@ -117,6 +120,7 @@ const template = fs.readFileSync(G("template.html"), "utf8");
 function page({ title, depth, current, trail, content, pagerHtml = "" }) {
   return template
     .replace("{{title}}", esc(title))
+    .replace("{{cls}}", current?.part.layout ?? "")
     .replaceAll("{{root}}", rel(depth))
     .replace("{{nav}}", () => navHtml(current, depth))
     .replace("{{crumbs}}", () => crumbs(trail, depth))
@@ -143,16 +147,17 @@ for (const f of fs.readdirSync(path.join(katexDir, "fonts"))) {
 }
 
 for (const u of units) {
+  const focus = u.part.layout === "focus";
   const head = `<header class="top">
   <span class="course">9231 ${u.part.paper}, syllabus ${u.num}</span>
   <h1>${esc(u.title)}</h1>
-  ${u.done ? KEY : ""}
+  ${u.done && !focus ? KEY : ""}
 </header>`;
   let body;
   if (u.done) {
     const src = u.modules.map((f) => fs.readFileSync(f, "utf8")).join("\n");
     const where = path.relative(root, path.dirname(u.modules[0]));
-    body = head + renderMath(jumpIndex(src), where) + renderMath(src, where);
+    body = head + renderMath(focus ? "" : jumpIndex(src), where) + renderMath(src, where);
   } else {
     body = `${head}<section class="placeholder"><p><b>Not done yet.</b> Placeholder for syllabus ${u.num}.</p>
 <p>Source goes in <code>guide/src/${u.part.id}/${u.num}-${u.slug}/</code>.</p></section>`;

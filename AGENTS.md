@@ -141,7 +141,25 @@ Pick whichever is clearer for the reader; don't translate for the sake of it. Ad
 - List lives in `guide/units.json`. Unit with no source folder ⇒ builds as "not done" placeholder.
 - Done: FP1 1.6 vectors, FP2 2.2 matrices, FP2 2.6 differential equations.
 - Done, FS: all of 4.1–4.5. No "Watch it solved" / mega problems yet.
-  Table of which test to use (all 11) lives in 4.4 F5; 4.2 and 4.3 link to it.
+  Chooser for which test to use (all 11) is the `#which` card in 4.4; 4.2 and 4.3 link to it.
+
+## Focus layout (FS)
+
+Paper 4 pages use a calmer layout (`"layout": "focus"` on the part in `units.json`). User asked: "cleaner, easier to
+understand, explain like I have ADHD". On these pages this section beats the Writing style, chip, trigger and
+edge-case markup rules above; the syllabus/paper rule still holds.
+
+- One thing at a time. A page is a list of closed cards; opening one closes the others. No index box, no legend.
+- Card title = what the student sees in the question ("Two separate small groups", "Find the median"), not the method
+  name. Method name is the small line under it (papers often name the test).
+- Top of page: `intro` with one `big` sentence saying what the topic is about in everyday words.
+- Steps: `<ol class="moves">`. Each starts with a bold action, one action per step. Same step order in every test.
+- Formula sits in the step that uses it: `<div class="fm learn">` (not in MF19) or `fm given` (in MF19).
+- Full, short sentences. No ⇒ chains, no clipped grammar. Everything else goes in one closed `extra` per card.
+- `05-cards.html` = cards, then "Stuck on a step?" helper cards. `10-learn.html` = one card with all formulas to learn
+  (normal `.item nomf` markup, so Word equation, Don't want to memorise and Settle still work).
+- Helper cards are `card small` with no `name`, so the test card stays open; guide.js adds a "Back to step N" button.
+- Every card id is a link target; links open the card.
 
 ## Workflow per unit
 

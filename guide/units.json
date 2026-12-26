@@ -43,6 +43,7 @@
     },
     {
       "id": "fs",
+      "layout": "focus",
       "title": "Further Probability & Statistics",
       "paper": "Paper 4",
       "units": [

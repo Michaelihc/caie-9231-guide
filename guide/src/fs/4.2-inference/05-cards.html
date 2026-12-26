@@ -1,0 +1,185 @@
+<section class="intro">
+  <p class="big">Someone claims something about a mean. You only have a sample. Is the gap too big to be luck?</p>
+  <p>Every test here is the same 5 steps.</p>
+</section>
+
+<section>
+  <h2>What have you got?</h2>
+
+  <details class="card" id="S1" name="card">
+    <summary><b>One small group</b> <span>One-sample $t$-test</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Write H₀ and H₁.</b>
+          <div class="fm">$$\text H_0:\mu=250\qquad \text H_1:\mu<250$$</div>
+          <p>250 is the claimed number. <a href="#sign">Which sign goes in H₁?</a></p></li>
+        <li><b>Find the mean and $s^2$.</b>
+          <div class="fm given">$$s^2=\frac1{n-1}\left(\sum x^2-\frac{(\sum x)^2}{n}\right)$$</div>
+          <p>Given $\sum(x-\bar x)^2$? Just divide it by $n-1$.</p></li>
+        <li><b>Find $t$.</b>
+          <div class="fm learn">$$t=\frac{\bar x-\text{claimed mean}}{s/\sqrt n}$$</div></li>
+        <li><b>Look up the critical value.</b>
+          <p>MF19 $t$ table, row $\nu=n-1$. <a href="#column">Which column?</a></p></li>
+        <li><b>Compare, then conclude.</b>
+          <p>Is $t$ further out than the critical value, on H₁'s side? Reject H₀. If not, accept H₀. <a href="#words">How to word it</a></p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>H₁ says &lt;? Then the critical value is negative.</li>
+          <li>H₁ says ≠? Then past the critical value on <b>either</b> side rejects.</li>
+          <li>Asked for an assumption: "the population is normally distributed".</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S2" name="card">
+    <summary><b>The same people measured twice</b> <span>Paired $t$-test</span></summary>
+    <div class="body">
+      <p>Subtract first. Then you have one list, and it is just a one-sample test.</p>
+      <ol class="moves">
+        <li><b>Subtract every pair</b> the same way round. Then write H₀ and H₁.
+          <div class="fm">$$\text H_0:\mu_d=0\qquad \text H_1:\mu_d>0$$</div>
+          <p>Say what $d$ is, for example "$d$ = before − after".</p></li>
+        <li><b>Find the mean and $s^2$ of the differences.</b>
+          <div class="fm given">$$s_d^2=\frac1{n-1}\left(\sum d^2-\frac{(\sum d)^2}{n}\right)$$</div></li>
+        <li><b>Find $t$.</b>
+          <div class="fm learn">$$t=\frac{\bar d-0}{s_d/\sqrt n}$$</div>
+          <p>$n$ is the number of <b>pairs</b>.</p></li>
+        <li><b>Look up the critical value.</b>
+          <p>MF19 $t$ table, row $\nu$ = pairs − 1. <a href="#column">Which column?</a></p></li>
+        <li><b>Compare, then conclude.</b>
+          <p>Further out than the critical value, on H₁'s side? Reject H₀. <a href="#words">How to word it</a></p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>"Reduced by at least 5" means H₀: $\mu_d=5$ and H₁: $\mu_d>5$. The top of $t$ becomes $\bar d-5$.</li>
+          <li>Asked for an assumption: "the <b>population of differences</b> is normally distributed".</li>
+          <li>Two lists from different people? Nothing to pair, so you can't use this.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S3" name="card">
+    <summary><b>Two separate small groups</b> <span>Two-sample $t$-test</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Write H₀ and H₁.</b>
+          <div class="fm">$$\text H_0:\mu_A=\mu_B\qquad \text H_1:\mu_A\ne\mu_B$$</div></li>
+        <li><b>Find both means and one shared $s^2$.</b>
+          <div class="fm given">$$s^2=\frac{\sum(x_1-\bar x_1)^2+\sum(x_2-\bar x_2)^2}{n_1+n_2-2}$$</div>
+          <p>Each sum on top is $\sum x^2-\frac{(\sum x)^2}{n}$ for that group. Given a group's $s^2$ instead? Use $(n-1)s^2$.</p></li>
+        <li><b>Find $t$.</b>
+          <div class="fm learn">$$t=\frac{\bar x_1-\bar x_2}{s\sqrt{\frac1{n_1}+\frac1{n_2}}}$$</div></li>
+        <li><b>Look up the critical value.</b>
+          <p>MF19 $t$ table, row $\nu=n_1+n_2-2$. <a href="#column">Which column?</a></p></li>
+        <li><b>Compare, then conclude.</b>
+          <p>Further out than the critical value, on H₁'s side? Reject H₀. <a href="#words">How to word it</a></p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>Asked for assumptions, give <b>both</b>: "both populations are normal" and "they have equal variances".</li>
+          <li>"More than 0.3 higher" means H₀: $\mu_A-\mu_B=0.3$. Take 0.3 off the top of $t$.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S4" name="card">
+    <summary><b>Two separate big groups</b> <span>Two-sample normal test</span></summary>
+    <div class="body">
+      <p>Use this for big samples (like 60 and 50), or when the variances are given. No shared $s^2$ and no $\nu$.</p>
+      <ol class="moves">
+        <li><b>Write H₀ and H₁.</b>
+          <div class="fm">$$\text H_0:\mu_A=\mu_B\qquad \text H_1:\mu_A\ne\mu_B$$</div></li>
+        <li><b>Find each group's own mean and $s^2$.</b>
+          <div class="fm given">$$s^2=\frac1{n-1}\left(\sum x^2-\frac{(\sum x)^2}{n}\right)$$</div>
+          <p>Given $\sum(x-\bar x)^2$? Just divide it by $n-1$.</p></li>
+        <li><b>Find $z$.</b>
+          <div class="fm learn">$$z=\frac{\bar x_1-\bar x_2}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}$$</div></li>
+        <li><b>Look up the critical value.</b>
+          <p>MF19 page 10, the small table at the bottom. <a href="#column">Which column?</a></p></li>
+        <li><b>Compare, then conclude.</b>
+          <p>Further out than the critical value, on H₁'s side? Reject H₀. <a href="#words">How to word it</a></p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>Population variances given? Use $\sigma^2$ in place of $s^2$.</li>
+          <li>"Why is no assumption needed?" The samples are large, so the central limit theorem applies. Small samples do need normal populations.</li>
+          <li>"More than 0.3 higher" means H₀: $\mu_A-\mu_B=0.3$. Take 0.3 off the top of $z$.</li>
+          <li>"For which α is there evidence?" Find the tail area. H₁ says &gt;: $1-\Phi(z)$. H₁ says &lt;: $\Phi(z)$. H₁ says ≠: $2(1-\Phi(|z|))$. Any α at least that big works.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S5" name="card">
+    <summary><b>"Find a 95% confidence interval"</b> <span>a range instead of a yes or no</span></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Pick the matching test above.</b>
+          <p>One group, pairs, two small groups or two big groups. Same rules.</p></li>
+        <li><b>Find your estimate.</b>
+          <p>That is $\bar x$, $\bar d$ or $\bar x_1-\bar x_2$.</p></li>
+        <li><b>Find the standard error.</b>
+          <p>It is the bottom of that test's $t$ or $z$ fraction.</p></li>
+        <li><b>Look up the critical value.</b>
+          <p>For 95%, use column 0.975. Same row $\nu$ as the test.</p></li>
+        <li><b>Go both ways from the estimate.</b>
+          <div class="fm learn">$$\text{estimate}\pm\text{critical value}\times\text{standard error}$$</div></li>
+      </ol>
+      <details class="extra"><summary>Harder versions</summary>
+        <ul>
+          <li><b>Given the interval, work backwards.</b> The middle is $\bar x$. Half the width is critical value × $\frac{s}{\sqrt n}$, which gives $s$. Then use the $s^2$ formula to get $\sum x^2$.</li>
+          <li><b>Use it to decide a test.</b> Is the H₀ value (0 for a difference) inside the 95% interval? Then accept H₀ in a 5% two-tail test.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Stuck on a step?</h2>
+
+  <details class="card small" id="sign">
+    <summary><b>Which sign goes in H₁?</b></summary>
+    <div class="body">
+      <table class="look">
+        <tr><th>Question says</th><th>H₁</th><th>Tails</th></tr>
+        <tr><td>different, changed</td><td>≠</td><td>two</td></tr>
+        <tr><td>more, increased</td><td>&gt;</td><td>one</td></tr>
+        <tr><td>less, reduced</td><td>&lt;</td><td>one</td></tr>
+      </table>
+      <p>H₀ always has =. H₁ never has ≥ or ≤, even when the question says "at least".</p>
+      <p>If you write hypotheses in words, say <b>population mean</b>.</p>
+    </div>
+  </details>
+
+  <details class="card small" id="column">
+    <summary><b>Which column of the table?</b></summary>
+    <div class="body">
+      <table class="look">
+        <tr><th>Level</th><th>One tail</th><th>Two tails</th></tr>
+        <tr><td>10%</td><td>0.90</td><td>0.95</td></tr>
+        <tr><td>5%</td><td>0.95</td><td>0.975</td></tr>
+        <tr><td>2.5%</td><td>0.975</td><td>not in table</td></tr>
+        <tr><td>2%</td><td>not in table</td><td>0.99</td></tr>
+        <tr><td>1%</td><td>0.99</td><td>0.995</td></tr>
+      </table>
+      <p>Two tails means you split the 5% into 2.5% each end.</p>
+      <p>Confidence interval: 90% uses 0.95, 95% uses 0.975, 99% uses 0.995.</p>
+    </div>
+  </details>
+
+  <details class="card small" id="words">
+    <summary><b>How do I word the conclusion?</b></summary>
+    <div class="body">
+      <p><b>Rejected H₀:</b> "There is sufficient evidence to suggest that the mean volume is less than 250 ml."</p>
+      <p><b>Accepted H₀:</b> "There is insufficient evidence to suggest that the mean volume is less than 250 ml."</p>
+      <p>Swap in the question's own words. Never write "proves".</p>
+    </div>
+  </details>
+
+  <p class="next-help"><a href="4-4-non-parametric.html#which">Not sure which test to use?</a></p>
+</section>
