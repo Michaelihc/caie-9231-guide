@@ -155,7 +155,8 @@ for (const u of units) {
 </header>`;
   let body;
   if (u.done) {
-    const src = u.modules.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+    const src = u.modules.map((f) => fs.readFileSync(f, "utf8")).join("\n")
+      .replace("{{which}}", () => fs.readFileSync(G("src/fs/_which.html"), "utf8")); // flowchart shared by the FS test units
     const where = path.relative(root, path.dirname(u.modules[0]));
     body = head + renderMath(focus ? "" : jumpIndex(src), where) + renderMath(src, where);
   } else {

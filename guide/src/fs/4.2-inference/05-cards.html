@@ -6,6 +6,8 @@
 <section>
   <h2>What have you got?</h2>
 
+{{which}}
+
   <details class="card" id="S1" name="card">
     <summary><b>One small group</b> <span>One-sample $t$-test</span></summary>
     <div class="body">
@@ -28,6 +30,25 @@
           <li>H₁ says &lt;? Then the critical value is negative.</li>
           <li>H₁ says ≠? Then past the critical value on <b>either</b> side rejects.</li>
           <li>Asked for an assumption: "the population is normally distributed".</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S6" name="card">
+    <summary><b>One big group</b> <span>One-sample normal test, $z$</span></summary>
+    <div class="body">
+      <p>Use this for 30 or more, or when the population is normal and you know its variance. It is the <a href="#S1">one small group</a> test with two changes.</p>
+      <ol class="moves">
+        <li><b>Call it $z$, not $t$.</b>
+          <div class="fm learn">$$z=\frac{\bar x-\text{claimed mean}}{s/\sqrt n}$$</div>
+          <p>Told the population variance? Use $\sigma$ in place of $s$.</p></li>
+        <li><b>Get the critical value from the normal table.</b>
+          <p>MF19 page 10, the small table at the bottom. There is no $\nu$. <a href="#column">Which column?</a></p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>"Why is no assumption needed?" The sample is large, so the central limit theorem applies.</li>
         </ul>
       </details>
     </div>
@@ -89,7 +110,7 @@
   <details class="card" id="S4" name="card">
     <summary><b>Two separate big groups</b> <span>Two-sample normal test</span></summary>
     <div class="body">
-      <p>Use this for big samples (like 60 and 50), or when the variances are given. No shared $s^2$ and no $\nu$.</p>
+      <p>Use this for 30 or more in each group, or when both populations are normal and you know their variances. No shared $s^2$ and no $\nu$.</p>
       <ol class="moves">
         <li><b>Write H₀ and H₁.</b>
           <div class="fm">$$\text H_0:\mu_A=\mu_B\qquad \text H_1:\mu_A\ne\mu_B$$</div></li>
@@ -119,7 +140,7 @@
     <div class="body">
       <ol class="moves">
         <li><b>Pick the matching test above.</b>
-          <p>One group, pairs, two small groups or two big groups. Same rules.</p></li>
+          <p>Same rules as the tests. <a href="#which">Flowchart</a></p></li>
         <li><b>Find your estimate.</b>
           <p>That is $\bar x$, $\bar d$ or $\bar x_1-\bar x_2$.</p></li>
         <li><b>Find the standard error.</b>
@@ -180,6 +201,4 @@
       <p>Swap in the question's own words. Never write "proves".</p>
     </div>
   </details>
-
-  <p class="next-help"><a href="4-4-non-parametric.html#which">Not sure which test to use?</a></p>
 </section>

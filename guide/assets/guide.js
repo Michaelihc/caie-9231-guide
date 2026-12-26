@@ -174,8 +174,8 @@ if (cards.length) {
     if (c.open && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: "start" });
   }));
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('main a[href^="#"]');
-    if (!a) return;
+    const a = e.target.closest("main a[href]");
+    if (!a?.hash || a.pathname !== location.pathname) return;
     setTimeout(() => reveal(a.hash.slice(1)));
     // helper card opened from a step: offer the way back
     const help = document.getElementById(a.hash.slice(1)), step = a.closest(".moves > li");

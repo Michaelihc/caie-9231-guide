@@ -342,10 +342,20 @@ section.store { display: contents; }
 .look { border-collapse: collapse; width: 100%; max-width: 24rem; }
 .look :is(th, td) { text-align: left; padding: 0.3rem 0.8rem 0.3rem 0; border-top: 1px solid var(--rule); }
 .look tr:first-child th { border-top: 0; color: var(--ink-2); font-weight: 400; }
-.pick { list-style: none; margin: 0; padding: 0; }
-.pick li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.3rem; border-top: 1px solid var(--rule); color: var(--ink-2); }
-.pick a { text-align: right; }
-.next-help { margin: 0.9rem 0 0; }
+
+/* which-test flowchart: questions joined by a "no" line, answers inside the question box */
+.flow { display: grid; }
+.flow p { margin: 0; }
+.flow .ask { border: 1px solid var(--ink-2); border-radius: 8px; padding: 0.6rem 0.8rem; display: grid; gap: 0.35rem; }
+.flow .yes { color: var(--ink-2); }
+.flow .yes a::before { content: "→ "; }
+.flow .yes a { font-weight: 600; }
+.flow .no { position: relative; padding: 0.35rem 0 0.75rem 1.9rem; color: var(--ink-2); }
+.flow .no::before { content: ""; position: absolute; left: 1.2rem; top: 0; bottom: 0.3rem; border-left: 2px solid var(--ink-2); }
+.flow .no::after { content: ""; position: absolute; left: calc(1.2rem - 4px); bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--ink-2); border-bottom: 0; }
+.flow .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; align-items: start; }
+.flow h3 { margin: 0 0 0.4rem; }
+@media (max-width: 36rem) { .flow .split { grid-template-columns: minmax(0, 1fr); } }
 
 .focus .item { grid-template-columns: 1.6rem minmax(0, 1fr); padding-block: 0.9rem; }
 .focus .card .item:first-child { border-top: 0; padding-top: 0; }

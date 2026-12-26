@@ -1,0 +1,39 @@
+  <details class="card" id="which" name="card">
+    <summary><b>Not sure which test?</b> <span>Flowchart</span></summary>
+    <div class="body">
+      <div class="flow">
+        <div class="ask"><p>Did you <b>count</b> how many fall in each category?</p>
+          <p class="yes">One list <a href="4-3-chi-squared.html#S2">Goodness of fit</a></p>
+          <p class="yes">Two-way table <a href="4-3-chi-squared.html#S3">Independence</a></p></div>
+        <p class="no">No</p>
+        <div class="ask"><p>Same people measured <b>twice</b>, or given <b>differences</b>?</p>
+          <p class="yes">Yes: subtract each pair. Now it is <b>one group</b>.</p></div>
+        <p class="no">Now, how many groups?</p>
+        <div class="split">
+          <div>
+            <h3>One group (or differences)</h3>
+            <div class="ask"><p><b>30 or more?</b> Or normal with known variance?</p>
+              <p class="yes">Yes <a href="4-2-inference.html#S6">Normal, z</a></p></div>
+            <p class="no">No</p>
+            <div class="ask"><p>Is it <b>normal</b>?</p>
+              <p class="yes">Yes <a href="4-2-inference.html#S1">One-sample t</a></p>
+              <p class="yes">Yes, differences <a href="4-2-inference.html#S2">Paired t</a></p></div>
+            <p class="no">No, or not told</p>
+            <div class="ask"><p>Is it <b>symmetric</b>?</p>
+              <p class="yes">Yes <a href="4-4-non-parametric.html#S2">Wilcoxon signed-rank</a></p>
+              <p class="yes">No <a href="4-4-non-parametric.html#S1">Sign test</a></p></div>
+          </div>
+          <div>
+            <h3>Two separate groups</h3>
+            <div class="ask"><p><b>30 or more</b> in each? Or normal with known variances?</p>
+              <p class="yes">Yes <a href="4-2-inference.html#S4">Two-sample normal, z</a></p></div>
+            <p class="no">No</p>
+            <div class="ask"><p>Both <b>normal</b> with <b>equal variances</b>?</p>
+              <p class="yes">Yes <a href="4-2-inference.html#S3">Two-sample t</a></p>
+              <p class="yes">No <a href="4-4-non-parametric.html#S3">Wilcoxon rank-sum</a></p></div>
+          </div>
+        </div>
+      </div>
+      <p><b>Two shortcuts.</b> If the question names a test, use that one. If it asks about a <b>median</b>, skip to Wilcoxon or the sign test.</p>
+    </div>
+  </details>
