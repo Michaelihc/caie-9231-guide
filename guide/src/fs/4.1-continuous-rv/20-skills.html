@@ -1,0 +1,105 @@
+<section id="skills">
+  <h2>Skills</h2>
+
+  <div class="item" id="S1">
+    <span class="id">S1</span>
+    <div>
+      <span class="name">Find an unknown constant</span>
+      <p class="trigger"><b>When:</b> "Show that $k=\frac3{40}$", PDF or CDF has letters in it.</p>
+      <ol class="steps">
+        <li>PDF: integrate every piece over its own range, <span class="fx" data-f="F1">add up, set = 1</span>.</li>
+        <li>CDF: $F$ = 1 at right end, = 0 at left end. Pieces give the same value where they meet.</li>
+        <li>More than one letter ⇒ need more equations: graph of PDF joins up (if diagram shows it), or a given mean or probability.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="item" id="S2">
+    <span class="id">S2</span>
+    <div>
+      <span class="name">CDF from a PDF in pieces</span>
+      <p class="trigger"><b>When:</b> "Find the cumulative distribution function of $X$".</p>
+      <ol class="steps">
+        <li>First piece: <span class="fx" data-f="F1">integrate from the left end to $x$</span>.</li>
+        <li>Next piece: (value of $F$ at end of last piece) + integral from start of this piece to $x$.</li>
+        <li>Check: pieces agree where they meet, $F$ = 1 at right end.</li>
+        <li>Write all of it: 0 below the range, each piece with its range, 1 above. Missing 0 and 1 loses the mark.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>PDF from CDF</summary>
+          <ul>
+            <li>Differentiate each piece, keep its range, write "0 otherwise" (not 1).</li>
+          </ul>
+        </details>
+        <details><summary>Sketch the PDF</summary>
+          <ul>
+            <li>Given CDF ⇒ differentiate first. Draw each piece only over its own range, on the axis elsewhere.</li>
+            <li>Label $x$ at ends and joins, and heights there. PDF may jump at a join; CDF may not.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="item" id="S3">
+    <span class="id">S3</span>
+    <div>
+      <span class="name">Median, quartiles, percentiles</span>
+      <p class="trigger"><b>When:</b> "Find the median value of $X$", "interquartile range", "40th percentile", "find $a$ such that $\text P(X\le a)=\frac57$".</p>
+      <ol class="steps">
+        <li>Median ⇒ $F=0.5$. Quartiles ⇒ 0.25, 0.75. 40th percentile ⇒ 0.4.</li>
+        <li>Work out $F$ at each join ⇒ see which piece the answer is in.</li>
+        <li>Solve (that piece of $F$) = target. No CDF yet ⇒ area so far + integral from the join = target.</li>
+        <li>Keep only the root inside that piece's range.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>Percentile of related variable</summary>
+          <ul>
+            <li>$Y=X^3$ goes up with $X$ ⇒ median of $Y$ = (median of $X$)$^3$. Any percentile, any function that only goes up. Not for means.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="item" id="S4">
+    <span class="id">S4</span>
+    <div>
+      <span class="name">Mean, variance, E of a function</span>
+      <p class="trigger"><b>When:</b> "Find $\text E(X)$", "$\text{Var}(X)$", "$\text E(\sqrt X)$", "$\text{Var}(\sqrt X)$".</p>
+      <ol class="steps">
+        <li>Given CDF ⇒ differentiate to PDF first.</li>
+        <li><span class="fx" data-f="Fev">$\text E(X)$, $\text{Var}(X)$</span>: one integral per piece, add.</li>
+        <li><span class="fx" data-f="Fg">$\text E(g(X))=\int g(x)f(x)\,dx$</span>.</li>
+        <li>Variance of a function = E(function²) − {E(function)}². So $\text{Var}(\sqrt X)=\text E(X)-\{\text E(\sqrt X)\}^2$.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="item" id="S5">
+    <span class="id">S5</span>
+    <div>
+      <span class="name">PDF of a related variable</span>
+      <p class="trigger"><b>When:</b> "The random variable $Y$ is given by $Y=\sqrt[3]X$. Find the probability density function of $Y$" (or its CDF: stop at step 3).</p>
+      <ol class="steps">
+        <li>Get <a href="#S2">CDF of $X$</a>, every piece.</li>
+        <li><span class="fx" data-f="Fy">Write $X$ in terms of $y$, put it in place of $x$ in the CDF</span>.</li>
+        <li>Change ranges too: put each end of $X$'s range through the function.</li>
+        <li>Differentiate each piece with respect to $y$ ⇒ PDF.</li>
+        <li>Write with the new ranges and "0 otherwise". CDF asked ⇒ 0 below the new range, 1 above.</li>
+      </ol>
+      <div class="branches">
+        <details><summary>Function goes down as $X$ goes up ($Y=10-X$)</summary>
+          <ul>
+            <li>Inequality flips: $\text P(Y\le y)=\text P(X\ge10-y)=1-F(10-y)$. Ends of the range swap.</li>
+          </ul>
+        </details>
+        <details><summary>$Y=X^2$ and $X$ can be negative</summary>
+          <ul>
+            <li>$\text P(Y\le y)=\text P(-\sqrt y\le X\le\sqrt y)=F(\sqrt y)-F(-\sqrt y)$.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>

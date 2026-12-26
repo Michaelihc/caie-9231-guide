@@ -1,0 +1,55 @@
+<section id="formulas">
+  <h2>Formulas</h2>
+
+  <div class="item nomf" id="F1">
+    <span class="id">F1</span>
+    <div>
+      <span class="name">PDF ↔ CDF</span>
+      <p class="note">Probability density function (PDF) $f$, cumulative distribution function (CDF) $F$</p>
+      <div class="hl">$$F(x)=\text P(X\le x)=\int_{-\infty}^{x}f(u)\,du$$</div>
+      <div class="hl">$$f(x)=F'(x)$$</div>
+      <div class="hl">$$\text P(a\le X\le b)=\int_a^b f(x)\,dx=F(b)-F(a)$$</div>
+      <p class="note">Total area under $f$ = 1. $F$ climbs from 0 to 1, no jumps. $\le$ or $<$ makes no difference.</p>
+      <div class="word">
+        <p>Integrate PDF ⇒ CDF. Differentiate CDF ⇒ PDF.</p>
+        <p>Probability = area under PDF = CDF at right end − CDF at left end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chip-formulas" class="store">
+  <div class="item inline" id="Fev">
+    <span class="id">E</span>
+    <div>
+      <span class="name">Mean and variance</span><span class="tag">MF19</span>
+      <div class="hl">$$\text E(X)=\int x\,f(x)\,dx$$</div>
+      <div class="hl">$$\text{Var}(X)=\int x^2f(x)\,dx-\{\text E(X)\}^2$$</div>
+    </div>
+  </div>
+
+  <div class="item nomf inline" id="Fg">
+    <span class="id">E(g)</span>
+    <div>
+      <span class="name">Mean of a function of $X$</span>
+      <div class="hl">$$\text E\big(g(X)\big)=\int g(x)\,f(x)\,dx$$</div>
+      <p class="note">Never $g(\text E(X))$: $\text E(\sqrt X)\ne\sqrt{\text E(X)}$.</p>
+      <div class="word">
+        <p>Multiply the function by the PDF <b>of $X$</b>, integrate. No need for PDF of the new variable.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="item nomf inline" id="Fy">
+    <span class="id">Y</span>
+    <div>
+      <span class="name">CDF of a related variable</span>
+      <div class="hl">$$Y=X^3:\quad \text P(Y\le y)=\text P(X\le y^{1/3})=F(y^{1/3})$$</div>
+      <p class="note">Same idea for any function that only goes up: make $X$ the subject, put it in CDF of $X$.</p>
+      <div class="word">
+        <p>CDF of new variable at $y$ = CDF of $X$ at "$X$ written in terms of $y$".</p>
+        <p>Change variable in the <b>CDF</b>, never straight in the PDF.</p>
+      </div>
+    </div>
+  </div>
+</section>

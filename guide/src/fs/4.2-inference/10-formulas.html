@@ -6,11 +6,12 @@
     <div>
       <span class="name">Hypotheses + conclusion wording</span>
       <div class="hl lines">
-        <p><span>One sample: H₀: $\mu=\mu_0$. H₁: $\mu\ne\mu_0$ (or &lt;, &gt;).</span></p>
-        <p><span>Two samples: H₀: $\mu_A=\mu_B$. H₁: $\mu_A\ne\mu_B$ (or &lt;, &gt;).</span></p>
-        <p><span>Paired: H₀: $\mu_d=0$. H₁: $\mu_d\ne0$ (or &lt;, &gt;). Say which way round the difference is.</span></p>
+        <p><span>One sample: H₀: $\mu=\mu_0$. H₁: $\mu$ ≠ / &gt; / &lt; $\mu_0$.</span></p>
+        <p><span>Two samples: H₀: $\mu_A=\mu_B$. H₁: $\mu_A$ ≠ / &gt; / &lt; $\mu_B$.</span></p>
+        <p><span>Paired: H₀: $\mu_d=0$. H₁: $\mu_d$ ≠ / &gt; / &lt; $0$. Say which way round the difference is.</span></p>
       </div>
-      <p class="note">In words ⇒ must say <b>population mean</b>. "Differ", "changed" ⇒ ≠, 2-tail. "More", "less", "improved" ⇒ 1-tail.</p>
+      <p class="note">In words ⇒ must say <b>population mean</b>. "Differ", "changed" ⇒ ≠, 2-tail. "More", "less", "improved" ⇒ &gt; or &lt;, 1-tail.</p>
+      <p class="note">H₀ always =. H₁ never ≥ or ≤: the = part belongs to H₀. "Reduced by <b>at least</b> 0.3" ⇒ H₀: $\mu_d=0.3$, H₁: $\mu_d>0.3$.</p>
       <div class="word">
         <p>H₀: equal. H₁: what somebody claims or suspects.</p>
         <p>Conclusion in context, never certain: "sufficient evidence to suggest …" (reject H₀) or "insufficient evidence to suggest …" (accept H₀). Never "proves".</p>
@@ -81,19 +82,6 @@
   <div class="item nomf" id="F6">
     <span class="id">F6</span>
     <div>
-      <span class="name">Confidence interval</span>
-      <div class="hl">$$\text{estimate}\ \pm\ \text{critical value}\times\text{standard error}$$</div>
-      <p class="note">Standard error = bottom of the matching fraction in <a href="#F4">F4</a>.</p>
-      <div class="word">
-        <p>Estimate = sample mean, mean difference, or difference of means.</p>
-        <p>Middle of interval = estimate. Half the width = critical value × standard error.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="item nomf" id="F7">
-    <span class="id">F7</span>
-    <div>
       <span class="name">Which one, assumptions</span>
       <div class="hl lines">
         <p><span>One-sample $t$: population normal.</span></p>
@@ -110,6 +98,21 @@
           <li>Why no assumption needed: "large samples, central limit theorem applies".</li>
           <li>Why pair: removes differences between subjects.</li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chip-formulas" class="store">
+  <div class="item nomf inline" id="Fci">
+    <span class="id">±</span>
+    <div>
+      <span class="name">Confidence interval</span>
+      <div class="hl">$$\text{estimate}\ \pm\ \text{critical value}\times\text{standard error}$$</div>
+      <p class="note">Standard error = bottom of the matching fraction in <a href="#F4">F4</a>.</p>
+      <div class="word">
+        <p>Estimate = sample mean, mean difference, or difference of means.</p>
+        <p>Middle of interval = estimate. Half the width = critical value × standard error.</p>
       </div>
     </div>
   </div>

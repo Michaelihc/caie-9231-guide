@@ -140,7 +140,7 @@ Pick whichever is clearer for the reader; don't translate for the sake of it. Ad
   4.5 PGFs.
 - List lives in `guide/units.json`. Unit with no source folder ⇒ builds as "not done" placeholder.
 - Done: FP1 1.6 vectors, FP2 2.2 matrices, FP2 2.6 differential equations.
-- Done, FS: 4.2 inference, 4.3 χ² tests, 4.4 non-parametric tests. No "Watch it solved" / mega problems yet.
+- Done, FS: all of 4.1–4.5. No "Watch it solved" / mega problems yet.
   Table of which test to use (all 11) lives in 4.4 F5; 4.2 and 4.3 link to it.
 
 ## Workflow per unit
