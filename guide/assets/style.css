@@ -353,9 +353,10 @@ section.store { display: contents; }
 .flow .no { position: relative; padding: 0.35rem 0 0.75rem 1.9rem; color: var(--ink-2); }
 .flow .no::before { content: ""; position: absolute; left: 1.2rem; top: 0; bottom: 0.3rem; border-left: 2px solid var(--ink-2); }
 .flow .no::after { content: ""; position: absolute; left: calc(1.2rem - 4px); bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--ink-2); border-bottom: 0; }
-.flow .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; align-items: start; }
-.flow h3 { margin: 0 0 0.4rem; }
-@media (max-width: 36rem) { .flow .split { grid-template-columns: minmax(0, 1fr); } }
+.flow .say { font-style: italic; }
+.flow .mini { border-collapse: collapse; justify-self: start; font-size: var(--s-1); }
+.flow .mini :is(th, td) { border: 1px solid var(--rule); padding: 0.1rem 0.6rem; font-weight: 400; text-align: left; }
+.card .src { font-size: var(--s-0); color: var(--ink-2); }
 
 .focus .item { grid-template-columns: 1.6rem minmax(0, 1fr); padding-block: 0.9rem; }
 .focus .card .item:first-child { border-top: 0; padding-top: 0; }

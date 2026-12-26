@@ -1,39 +1,31 @@
   <details class="card" id="which" name="card">
-    <summary><b>Not sure which test?</b> <span>Flowchart</span></summary>
+    <summary><b>Which test is it?</b> <span>Match the words in the question</span></summary>
     <div class="body">
       <div class="flow">
-        <div class="ask"><p>Did you <b>count</b> how many fall in each category?</p>
-          <p class="yes">One list <a href="4-3-chi-squared.html#S2">Goodness of fit</a></p>
-          <p class="yes">Two-way table <a href="4-3-chi-squared.html#S3">Independence</a></p></div>
+        <div class="ask"><p><b>1. Does it say one of these?</b></p>
+          <p class="yes">"goodness of fit" <a href="4-3-chi-squared.html#S2">Goodness of fit</a></p>
+          <p class="yes">"independent of" or "independence" <a href="4-3-chi-squared.html#S3">Independence</a></p>
+          <p class="yes">"signed-rank" <a href="4-4-non-parametric.html#S2">Wilcoxon signed-rank</a></p>
+          <p class="yes">"rank-sum" <a href="4-4-non-parametric.html#S3">Wilcoxon rank-sum</a></p>
+          <p class="yes">"sign test" <a href="4-4-non-parametric.html#S1">Sign test</a></p></div>
+        <p class="no">None of them? Then it is about a mean. Look at the data.</p>
+        <div class="ask"><p><b>2. Two rows for the same people, or for pairs?</b></p>
+          <table class="mini"><tr><th>Student</th><td>A</td><td>B</td><td>C</td></tr><tr><th>Before</th><td>65</td><td>58</td><td>71</td></tr><tr><th>After</th><td>62</td><td>59</td><td>66</td></tr></table>
+          <p class="yes">Yes <a href="4-2-inference.html#S2">Paired t</a></p></div>
         <p class="no">No</p>
-        <div class="ask"><p>Same people measured <b>twice</b>, or given <b>differences</b>?</p>
-          <p class="yes">Yes: subtract each pair. Now it is <b>one group</b>.</p></div>
-        <p class="no">Now, how many groups?</p>
-        <div class="split">
-          <div>
-            <h3>One group (or differences)</h3>
-            <div class="ask"><p><b>30 or more?</b> Or normal with known variance?</p>
-              <p class="yes">Yes <a href="4-2-inference.html#S6">Normal, z</a></p></div>
-            <p class="no">No</p>
-            <div class="ask"><p>Is it <b>normal</b>?</p>
-              <p class="yes">Yes <a href="4-2-inference.html#S1">One-sample t</a></p>
-              <p class="yes">Yes, differences <a href="4-2-inference.html#S2">Paired t</a></p></div>
-            <p class="no">No, or not told</p>
-            <div class="ask"><p>Is it <b>symmetric</b>?</p>
-              <p class="yes">Yes <a href="4-4-non-parametric.html#S2">Wilcoxon signed-rank</a></p>
-              <p class="yes">No <a href="4-4-non-parametric.html#S1">Sign test</a></p></div>
-          </div>
-          <div>
-            <h3>Two separate groups</h3>
-            <div class="ask"><p><b>30 or more</b> in each? Or normal with known variances?</p>
-              <p class="yes">Yes <a href="4-2-inference.html#S4">Two-sample normal, z</a></p></div>
-            <p class="no">No</p>
-            <div class="ask"><p>Both <b>normal</b> with <b>equal variances</b>?</p>
-              <p class="yes">Yes <a href="4-2-inference.html#S3">Two-sample t</a></p>
-              <p class="yes">No <a href="4-4-non-parametric.html#S3">Wilcoxon rank-sum</a></p></div>
-          </div>
-        </div>
+        <div class="ask"><p><b>3. Only one sample?</b></p>
+          <p class="say">"a random sample of 10 trees"</p>
+          <p class="yes">Yes <a href="4-2-inference.html#S1">One-sample t</a></p></div>
+        <p class="no">No, two samples</p>
+        <div class="ask"><p><b>4. How big are the two samples?</b></p>
+          <p class="say">"a random sample of 50 … a random sample of 40"</p>
+          <p class="yes">Big <a href="4-2-inference.html#S4">Two-sample normal, z</a></p>
+          <p class="say">"10 students from school X and 8 students … from school Y"</p>
+          <p class="yes">Small <a href="4-2-inference.html#S3">Two-sample t</a></p></div>
       </div>
-      <p><b>Two shortcuts.</b> If the question names a test, use that one. If it asks about a <b>median</b>, skip to Wilcoxon or the sign test.</p>
+      <p><b>Big or small?</b> Over 30 is big. In past papers, big was always 35 or more and small was always 12 or fewer.</p>
+      <p><b>Double-check with the variances.</b> "Same population variance" means t. "You should not assume that the population variances … are equal" means z.</p>
+      <p><b>"Find a 95% confidence interval"?</b> Pick with steps 2 to 4, then use the <a href="4-2-inference.html#S5">interval card</a>.</p>
+      <p class="src">Based on 119 past paper questions, 2020 to 2026.</p>
     </div>
   </details>
