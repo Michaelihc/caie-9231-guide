@@ -309,13 +309,17 @@ section.store { display: contents; }
 .card > summary b { font-size: 1.15rem; font-weight: 600; }
 .card > summary span:not(.katex, .katex *) { color: var(--ink-2); }
 .card > summary:hover b { color: var(--pen); }
-.card.small > summary { padding-block: 0.6rem; }
-.card.small > summary b { font-size: var(--s-1); }
 .card[open] { border-color: var(--pen); }
 .card[open] > summary b { color: var(--pen); }
 .card > .body { padding: 0 1.1rem 1.1rem; display: grid; gap: 0.8rem; }
 .card .body > p { margin: 0; }
-.back-btn { justify-self: start; font: inherit; color: var(--paper); background: var(--pen); border: 0; border-radius: 6px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.back-btn { position: fixed; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 5; font: inherit; font-weight: 600; color: var(--paper); background: var(--pen); border: 0; border-radius: 99px; padding: 0.65rem 1.4rem; box-shadow: 0 3px 14px rgb(0 0 0 / 0.35); cursor: pointer; }
+.back-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media print { .back-btn { display: none; } }
+.focus main { padding-bottom: 5rem; }
+/* title of the open card stays pinned, so it can be closed from anywhere */
+.card[open] > summary { position: sticky; top: 0; z-index: 2; background: var(--panel); }
+.card .item { scroll-margin-top: 6rem; }
 .card h3 { font-size: var(--s-1); margin: 0.4rem 0 -0.5rem; }
 
 .moves { list-style: none; margin: 0.2rem 0 0; padding: 0; counter-reset: move; display: grid; gap: 1.25rem; }

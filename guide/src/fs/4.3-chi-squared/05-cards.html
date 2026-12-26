@@ -1,66 +1,49 @@
 <section class="intro">
-  <p class="big">You counted things. Do your counts match what the theory says you should get?</p>
-  <p>$O$ is what you observed. $E$ is what you expected. A big mismatch makes a big $\chi^2$.</p>
+  <p class="big">Do your counts match what the theory expects?</p>
 </section>
 
 <section>
-  <h2>What have you got?</h2>
-
+  <h2>Question types</h2>
 {{which}}
-
   <details class="card" id="S2" name="card">
-    <summary><b>One list of counts</b> <span>Goodness of fit test</span></summary>
+    <summary><b>Goodness of fit</b> <span>One list of counts</span></summary>
     <div class="body">
       <ol class="moves">
-        <li><b>Write H₀ and H₁.</b>
-          <p>H₀: Po(1.9) <b>fits the data</b>.<br>H₁: Po(1.9) does not fit the data.</p></li>
-        <li><b>Find every $E$.</b>
-          <p>$E$ = total × probability. <a href="#S1">Show me how</a></p></li>
-        <li><b>Merge any class with $E$ under 5.</b>
-          <p>Add it to the class next to it. Add their $O$'s too. Keep going until every $E$ is 5 or more.</p></li>
-        <li><b>Find $\chi^2$.</b>
-          <div class="fm learn">$$\chi^2=\sum\frac{(O-E)^2}{E}$$</div></li>
-        <li><b>Find $\nu$.</b>
-          <div class="fm learn">$$\nu=\text{classes}-1$$</div>
-          <p>Count classes <b>after</b> merging. Take off 1 more for each number you had to estimate, like $\lambda$ or $p$.</p></li>
-        <li><b>Look up the critical value.</b>
-          <p>MF19 $\chi^2$ table, row $\nu$. Column = 1 − level, so 5% is 0.95. It is always one tail.</p></li>
-        <li><b>Compare, then conclude.</b>
-          <p>$\chi^2$ bigger than the critical value? Reject H₀: it doesn't fit. <a href="#words">How to word it</a></p></li>
+        <li><b>Hypotheses</b>
+          <p>H₀: Po(1.9) fits the data. H₁: it does not.</p></li>
+        <li><b>Test statistic</b>
+          <p>$E$ = total × probability. <a href="#S1">Finding E</a></p><p>Any $E$ under 5? Merge it with the next class, until every $E$ is 5 or more. Add the $O$'s too.</p><div class="fm learn">$$\chi^2=\sum\frac{(O-E)^2}{E}$$</div></li>
+        <li><b>Critical value</b>
+          <div class="fm learn">$$\nu=\text{classes}-1-\text{number estimated}$$</div><p>Count classes after merging. "Estimated" means a $\lambda$ or $p$ you worked out from the data.</p><p>$\chi^2$ table, row $\nu$. Column = 1 − level, so 5% is 0.95.</p></li>
+        <li><b>Conclude</b>
+          <p>$\chi^2$ bigger? Reject H₀. <a href="#words">Wording</a></p></li>
       </ol>
       <details class="extra"><summary>Watch out</summary>
         <ul>
           <li>Only $E$ has to be 5 or more. A small $O$ is fine.</li>
-          <li>Distribution given in full, like Po(1.9)? You estimated nothing, so only take off the 1.</li>
-          <li>Same proportions but a sample 10 times bigger? $\chi^2$ is 10 times bigger. Check the merging again.</li>
+          <li>Sample 10 times bigger, same proportions: $\chi^2$ is 10 times bigger. Check the merging again.</li>
         </ul>
       </details>
     </div>
   </details>
 
   <details class="card" id="S3" name="card">
-    <summary><b>A two-way table of counts</b> <span>Test for independence</span></summary>
+    <summary><b>Independence</b> <span>Two-way table of counts</span></summary>
     <div class="body">
       <ol class="moves">
-        <li><b>Write H₀ and H₁.</b>
-          <p>H₀: opinion <b>is independent of</b> street.<br>H₁: opinion is not independent of street.</p></li>
-        <li><b>Add up the rows and columns.</b></li>
-        <li><b>Find $E$ for every cell.</b>
-          <div class="fm learn">$$E=\frac{\text{row total}\times\text{column total}}{\text{grand total}}$$</div></li>
-        <li><b>Any $E$ under 5? Merge.</b>
-          <p>Merge that whole row or column with a neighbour that makes sense.</p></li>
-        <li><b>Find $\chi^2$</b> using every cell.
-          <div class="fm learn">$$\chi^2=\sum\frac{(O-E)^2}{E}$$</div></li>
-        <li><b>Find $\nu$, then the critical value.</b>
-          <div class="fm learn">$$\nu=(\text{rows}-1)(\text{columns}-1)$$</div>
-          <p>Count after merging. MF19 $\chi^2$ table, row $\nu$. Column = 1 − level, so 5% is 0.95.</p></li>
-        <li><b>Compare, then conclude.</b>
-          <p>$\chi^2$ bigger than the critical value? Reject H₀: they are linked. <a href="#words">How to word it</a></p></li>
+        <li><b>Hypotheses</b>
+          <p>H₀: grade is independent of age. H₁: it is not.</p></li>
+        <li><b>Test statistic</b>
+          <div class="fm learn">$$E=\frac{\text{row total}\times\text{column total}}{\text{grand total}}$$</div><p>Any $E$ under 5? Merge that whole row or column with a neighbour.</p><div class="fm learn">$$\chi^2=\sum\frac{(O-E)^2}{E}$$</div></li>
+        <li><b>Critical value</b>
+          <div class="fm learn">$$\nu=(\text{rows}-1)(\text{columns}-1)$$</div><p>Count after merging.</p><p>$\chi^2$ table, row $\nu$. Column = 1 − level, so 5% is 0.95.</p></li>
+        <li><b>Conclude</b>
+          <p>$\chi^2$ bigger? Reject H₀. <a href="#words">Wording</a></p></li>
       </ol>
       <details class="extra"><summary>Watch out</summary>
         <ul>
           <li>Table in percentages? Turn it into counts first.</li>
-          <li>"Comment on the data": find the cells with the biggest $\frac{(O-E)^2}{E}$. Say if $O$ was above or below $E$ there.</li>
+          <li>"Comment": pick the cells with the biggest $\frac{(O-E)^2}{E}$. Say if $O$ is above or below $E$.</li>
         </ul>
       </details>
     </div>
@@ -68,34 +51,20 @@
 </section>
 
 <section>
-  <h2>Stuck on a step?</h2>
-
-  <details class="card small" id="S1">
-    <summary><b>How do I find $E$ from a distribution?</b></summary>
+  <h2>Help</h2>
+  <details class="card" id="S1">
+    <summary><b>Finding $E$</b> <span>From a distribution</span></summary>
     <div class="body">
-      <ol class="moves">
-        <li><b>Missing $\lambda$ or $p$? Estimate it.</b>
-          <p>Poisson: $\lambda$ is the sample mean. Binomial: $p$ is the sample mean ÷ number of trials.</p></li>
-        <li><b>Multiply.</b>
-          <p>$E$ = total count × probability of that class. The probability formulas are in MF19.</p></li>
-        <li><b>Get the last class by subtracting.</b>
-          <p>$E$ = total − all the other $E$'s. For Poisson and geometric, the last class means "this many <b>or more</b>".</p></li>
-      </ol>
-      <details class="extra"><summary>Continuous distribution</summary>
-        <ul>
-          <li>The probability of a class is the area under $f$ between its two ends.</li>
-          <li>Normal distribution: use $\Phi$ at both ends and subtract. The first and last classes go on forever.</li>
-        </ul>
-      </details>
+      <p>Missing $\lambda$? Use the sample mean. Missing $p$? Sample mean ÷ number of trials.</p>
+      <p>Last class: total − all the other $E$'s. For Poisson and geometric it means "this many or more".</p>
+      <p>Continuous: probability is the area under $f$ between the two ends. Normal: use $\Phi$ at both ends. The first and last classes go on forever.</p>
     </div>
   </details>
 
-  <details class="card small" id="words">
-    <summary><b>How do I word the conclusion?</b></summary>
+  <details class="card" id="words">
+    <summary><b>Wording</b> <span>Conclusion</span></summary>
     <div class="body">
-      <p><b>Rejected, fit:</b> "There is sufficient evidence to suggest that Po(1.9) is not a good fit to the data."</p>
-      <p><b>Accepted, table:</b> "There is insufficient evidence to suggest that opinion is not independent of street."</p>
-      <p>H₀ is always "it fits" or "independent". Never write "proves".</p>
+      <p>"There is <b>sufficient</b> evidence to suggest that Po(1.9) is not a good fit to the data." If you accept H₀, <b>insufficient</b>. Never "proves".</p>
     </div>
   </details>
 </section>

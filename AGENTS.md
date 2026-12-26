@@ -153,15 +153,13 @@ understand, explain like I have ADHD". On these pages this section beats the Wri
 edge-case markup rules above; the syllabus/paper rule still holds.
 
 - One thing at a time. A page is a list of closed cards; opening one closes the others. No index box, no legend.
-- Card title = what the student sees in the question ("Two separate small groups", "Find the median"), not the method
-  name. Method name is the small line under it (papers often name the test).
-- Top of page: `intro` with one `big` sentence saying what the topic is about in everyday words.
-- Steps: `<ol class="moves">`. Each starts with a bold action, one action per step. Same step order in every test.
-- Formula sits in the step that uses it: `<div class="fm learn">` (not in MF19) or `fm given` (in MF19).
-- Full, short sentences. No ⇒ chains, no clipped grammar. Everything else goes in one closed `extra` per card.
-- `05-cards.html` = cards, then "Stuck on a step?" helper cards. `10-learn.html` = one card with all formulas to learn
-  (normal `.item nomf` markup, so Word equation, Don't want to memorise and Settle still work).
-- Helper cards are `card small` with no `name`, so the test card stays open; guide.js adds a "Back to step N" button.
+- One pattern everywhere: `intro` (one `big` line), "Question types" cards, "Help" cards. All cards look the same:
+  short title, one-line subtitle, numbered `moves`, at most one closed `extra` called "Watch out".
+- Every test has the same four steps: Hypotheses, Test statistic, Critical value (sign test: Probability), Conclude.
+- No repetition (user asked): say a thing once per page and link to it. No separate formula list; `fm learn` marks what
+  is not in MF19, `fm given` what is. So no Word equation or Settle on these pages.
+- Full, short sentences. No ⇒ chains.
+- Help cards have no `name`, so the test card stays open. guide.js shows a fixed Back button after any card link.
 - Every card id is a link target; links open the card.
 
 ## Workflow per unit

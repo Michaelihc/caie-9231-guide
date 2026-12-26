@@ -1,86 +1,92 @@
 <section class="intro">
-  <p class="big">A PGF is a probability table squashed into one line.</p>
-  <div class="fm"><p>$0.2+0.5t+0.3t^2$ means P(0) = 0.2, P(1) = 0.5, P(2) = 0.3.</p></div>
-  <p>The power is the value. The number in front is its probability.</p>
+  <p class="big">A probability table in one line. $0.2+0.5t$ means P(0) = 0.2 and P(1) = 0.5.</p>
 </section>
 
 <section>
-  <h2>What does it ask for?</h2>
-
+  <h2>Question types</h2>
   <details class="card" id="S1" name="card">
-    <summary><b>"Find the PGF"</b> <span>of heads, red balls, sixes…</span></summary>
+    <summary><b>Find the PGF</b> <span>Of heads, red balls, sixes</span></summary>
     <div class="body">
       <ol class="moves">
-        <li><b>Find the probability of each value.</b>
-          <p>Balls not put back? Ways to choose the reds × ways to choose the rest ÷ ways to choose all.</p></li>
-        <li><b>Put each one in front of its power of $t$, and add.</b>
+        <li><b>Probabilities</b>
+          <p>Find the probability of each value.</p></li>
+        <li><b>Add</b>
           <div class="fm given">$$G(t)=\sum\text P(X=x)\,t^x$$</div></li>
-        <li><b>Check:</b> put $t=1$. You must get 1.</li>
+        <li><b>Check</b>
+          <p>$G(1)$ must be 1.</p></li>
       </ol>
-      <details class="extra"><summary>Faster ways</summary>
+      <details class="extra"><summary>Watch out</summary>
         <ul>
-          <li><b>Coins or dice.</b> Write one bracket each: (chance of fail + chance of success × $t$). Multiply the brackets.</li>
-          <li><b>A named distribution.</b> Use its <a href="#F4">ready-made PGF</a>.</li>
+          <li>Balls not put back: ways to choose the reds × ways to choose the rest ÷ ways to choose all.</li>
+          <li>Coins or dice: one bracket each, (chance of fail + chance of success × $t$). Multiply them.</li>
+          <li>Named distribution? Use the <a href="#F4">list</a>.</li>
         </ul>
       </details>
     </div>
   </details>
 
   <details class="card" id="S2" name="card">
-    <summary><b>"Find E and Var"</b> <span>using the PGF</span></summary>
+    <summary><b>Find E and Var</b> <span>Using the PGF</span></summary>
     <div class="body">
       <ol class="moves">
-        <li><b>Differentiate twice.</b>
-          <p>Write down $G'(t)$ and $G''(t)$. They earn marks.</p></li>
-        <li><b>Put $t=1$ into each.</b></li>
-        <li><b>Use the formulas.</b>
-          <div class="fm given">$$\text E(X)=G'(1)$$$$\text{Var}(X)=G''(1)+G'(1)-\{G'(1)\}^2$$</div></li>
+        <li><b>Differentiate twice</b>
+          <p>Write down $G'(t)$ and $G''(t)$.</p></li>
+        <li><b>Put $t=1$</b>
+          <div class="fm given">$$\text E(X)=G'(1)$$</div><div class="fm given">$$\text{Var}(X)=G''(1)+G'(1)-\{G'(1)\}^2$$</div></li>
       </ol>
     </div>
   </details>
 
   <details class="card" id="S3" name="card">
-    <summary><b>"Find the PGF of the total"</b> <span>adding variables together</span></summary>
+    <summary><b>PGF of a total</b> <span>Adding variables</span></summary>
     <div class="body">
-      <p>Add the variables, <b>multiply</b> the PGFs.</p>
       <ol class="moves">
-        <li><b>Get the PGF of each part.</b> <a href="#S1">Show me how</a></li>
-        <li><b>Multiply them.</b>
-          <div class="fm learn">$$G_{X+Y}(t)=G_X(t)\times G_Y(t)$$</div>
-          <p>Two goes at the same $X$? Square it. Ten goes? Power 10.</p></li>
-        <li><b>Expand and collect the powers.</b>
-          <p>Check it gives 1 at $t=1$.</p></li>
+        <li><b>PGF of each part</b>
+          <p><a href="#S1">Find the PGF</a></p></li>
+        <li><b>Multiply</b>
+          <div class="fm learn">$$G_{X+Y}(t)=G_X(t)\times G_Y(t)$$</div><p>Ten goes at the same $X$: power 10.</p></li>
+        <li><b>Expand</b>
+          <p>Collect the powers.</p></li>
       </ol>
-      <details class="extra"><summary>Harder versions</summary>
+      <details class="extra"><summary>Watch out</summary>
         <ul>
-          <li><b>Parts not independent.</b> Both come from the same selection? You can't multiply. List the outcomes and the total for each, then build the PGF from that.</li>
-          <li><b>Given the PGF of two goes, find the PGF of one.</b> Take the square root: let it be $a+bt+ct^2$, square it, match the numbers.</li>
-          <li><b>$Y=3X+2$.</b> $G_Y(t)=t^2\,G_X(t^3)$. The 3 goes inside as a power. The 2 goes in front as a power.</li>
+          <li>Not independent (same selection)? List the outcomes and totals instead.</li>
+          <li>PGF of two goes given, find one: let it be $a+bt+ct^2$, square it, match the numbers.</li>
+          <li>$Y=3X+2$: $G_Y(t)=t^2\,G_X(t^3)$.</li>
         </ul>
       </details>
     </div>
   </details>
 
   <details class="card" id="S4" name="card">
-    <summary><b>"Find P(X = 4)" or "Find $k$"</b> <span>reading a given PGF</span></summary>
+    <summary><b>Read a PGF</b> <span>Find P(X = 4), or find $k$</span></summary>
     <div class="body">
       <ol class="moves">
-        <li><b>Find $k$ first,</b> if there is one.
-          <div class="fm learn">$$G(1)=1$$</div>
-          <p>Need another equation? Use the given mean: $G'(1)$ = mean.</p></li>
-        <li><b>Expand</b> until you reach the power you need.
-          <p>For P(X = 4), you need $t^4$.</p></li>
-        <li><b>Read off the number in front.</b> That is the probability.</li>
+        <li><b>Find $k$</b>
+          <div class="fm learn">$$G(1)=1$$</div><p>Need more? $G'(1)$ = mean.</p></li>
+        <li><b>Expand</b>
+          <p>As far as the power you need.</p></li>
+        <li><b>Read it off</b>
+          <div class="fm learn">$$\text P(X=r)=\text{number in front of }t^r$$</div></li>
       </ol>
-      <details class="extra"><summary>Harder versions</summary>
+      <details class="extra"><summary>Watch out</summary>
         <ul>
-          <li><b>It's a fraction.</b> Use the binomial series: $\dfrac1{(4-3t)^2}=\frac1{16}\left(1-\frac34t\right)^{-2}$.</li>
-          <li><b>There's a $t^2$ in front.</b> It adds 2 to every power. For $t^4$ overall, find $t^2$ in the rest.</li>
-          <li><b>P(X > 4).</b> Add up the numbers in front, from $t^0$ to $t^4$. Then do 1 − that total.</li>
-          <li><b>"Most probable value".</b> Find the biggest number in front. The answer is its <b>power</b>.</li>
-          <li><b>"State the distribution".</b> Match it to a <a href="#F4">ready-made PGF</a>. $\left(\frac13+\frac23t\right)^{10}$ is $\text B\!\left(10,\frac23\right)$.</li>
+          <li>Fraction: use the binomial series. $\dfrac1{(4-3t)^2}=\frac1{16}\left(1-\frac34t\right)^{-2}$.</li>
+          <li>$t^2$ in front adds 2 to every power.</li>
+          <li>P(X &gt; 4) = 1 − (numbers in front of $t^0$ to $t^4$).</li>
+          <li>Most probable value: the <b>power</b> with the biggest number in front.</li>
         </ul>
       </details>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Help</h2>
+  <details class="card" id="F4">
+    <summary><b>Ready-made PGFs</b> <span>Learn these</span></summary>
+    <div class="body">
+      <div class="fm learn"><p>Binomial</p>$$(q+pt)^n$$</div><div class="fm learn"><p>Geometric</p>$$\frac{pt}{1-qt}$$</div><div class="fm learn"><p>Poisson</p>$$e^{\lambda(t-1)}$$</div><div class="fm learn"><p>Uniform, 1 to $n$</p>$$\frac{t(1-t^n)}{n(1-t)}$$</div>
     </div>
   </details>
 </section>

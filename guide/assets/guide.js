@@ -160,42 +160,71 @@ if (formulas.length) {
   if (location.hash) openFor(location.hash.slice(1));
 }
 
-// ---- Focus layout: cards. Links open the card they point at; the opened card stays in view.
+// ---- Focus layout: cards. Links open the card they point at. A fixed Back button (and the browser's back)
+// returns to the card and scroll position the link was in, also across pages. Kept in history.state:
+//   ret = where to return to on this entry, from = label for the Back button.
 const cards = [...document.querySelectorAll(".card")];
 if (cards.length) {
+  let restoring = false;
+  const openUp = (el) => { for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; };
   const reveal = (id) => {
     const el = id && document.getElementById(id);
     if (!el) return;
-    for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    openUp(el);
     requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
   };
-  // opening one card closes another above it, which would push the new one off screen
-  cards.forEach((c) => c.addEventListener("toggle", () => {
-    if (c.open && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: "start" });
-  }));
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("main a[href]");
-    if (!a?.hash || a.pathname !== location.pathname) return;
-    setTimeout(() => reveal(a.hash.slice(1)));
-    // helper card opened from a step: offer the way back
-    const help = document.getElementById(a.hash.slice(1)), step = a.closest(".moves > li");
-    if (!help?.matches(".card.small") || !step || help.contains(step)) return;
-    help.querySelector(".back-btn")?.remove();
-    const back = document.createElement("button");
-    back.type = "button";
-    back.className = "back-btn";
-    back.textContent = `Back to step ${[...step.parentElement.children].indexOf(step) + 1}`;
-    back.addEventListener("click", () => {
-      help.open = false;
-      back.remove();
-      step.closest(".card").open = true;
-      step.scrollIntoView({ block: "center" });
-      a.focus({ preventScroll: true });
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "back-btn";
+  back.addEventListener("click", () => history.back());
+  document.body.append(back);
+  const showBack = () => {
+    const from = history.state?.from;
+    back.hidden = !from;
+    back.textContent = from ? `← ${from}` : "";
+  };
+  const restore = ({ open, y }) => {
+    restoring = true;
+    cards.forEach((c) => { c.open = open.includes(c.id); });
+    setTimeout(() => { scrollTo(0, y); restoring = false; }, 60);
+  };
+
+  cards.forEach((c) => {
+    // opening one card closes another above it, which would push the new one off screen
+    c.addEventListener("toggle", () => {
+      if (!restoring && c.open && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: "start" });
     });
-    help.querySelector(".body").append(back);
+    // closing from the pinned title: stay at the card
+    c.querySelector("summary").addEventListener("click", () => {
+      if (c.open && c.getBoundingClientRect().top < 0) setTimeout(() => c.scrollIntoView({ block: "start" }));
+    });
   });
-  addEventListener("hashchange", () => reveal(location.hash.slice(1)));
-  if (location.hash) reveal(location.hash.slice(1));
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("main section a[href]");
+    if (!a?.hash || a.origin !== location.origin || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const card = a.closest(".card"), step = a.closest(".moves > li");
+    const name = card?.id === "which" ? "Back to chart"
+      : step ? `Back to step ${[...step.parentElement.children].indexOf(step) + 1}` : "Back";
+    history.replaceState({ ...history.state, ret: { open: cards.filter((c) => c.open).map((c) => c.id), y: scrollY } }, "");
+    if (a.pathname !== location.pathname) { sessionStorage.setItem("caie9231.from", name); return; }
+    e.preventDefault();
+    history.pushState({ from: name }, "", a.hash);
+    showBack();
+    reveal(a.hash.slice(1));
+  });
+  addEventListener("popstate", () => {
+    showBack();
+    if (history.state?.ret) restore(history.state.ret);
+    else reveal(location.hash.slice(1));
+  });
+
+  const from = sessionStorage.getItem("caie9231.from");
+  sessionStorage.removeItem("caie9231.from");
+  if (from && location.hash) history.replaceState({ from }, "");
+  showBack();
+  if (history.state?.ret && performance.getEntriesByType("navigation")[0]?.type === "back_forward") restore(history.state.ret);
+  else if (location.hash) reveal(location.hash.slice(1));
   // print everything: exclusive cards must lose their shared name first
   addEventListener("beforeprint", () => cards.forEach((c) => { c._was = [c.open, c.getAttribute("name")]; c.removeAttribute("name"); c.open = true; }));
   addEventListener("afterprint", () => cards.forEach((c) => { c.open = c._was[0]; if (c._was[1]) c.setAttribute("name", c._was[1]); }));
