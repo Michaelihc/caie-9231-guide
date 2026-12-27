@@ -71,9 +71,9 @@
         <li><b>Test statistic</b>
           <div class="fm given">$$\begin{aligned}&\textbf{Signed-rank}\\&\text{mean }\tfrac14n(n+1)\\&\text{variance }\tfrac1{24}n(n+1)(2n+1)\\[4pt]&\textbf{Rank-sum}\\&\text{mean }\tfrac12m(m+n+1)\\&\text{variance }\tfrac1{12}mn(m+n+1)\end{aligned}$$</div><div class="fm learn">$$z=\frac{T+0.5-\text{mean}}{\sqrt{\text{variance}}}$$</div><p>Rank-sum: $W$ in place of $T$.</p></li>
         <li><b>Critical value</b>
-          <p>At 5%: −1.645 for one tail, −1.96 for two. <a href="4-2-inference.html#column">Other levels</a></p></li>
+          <p>At 5%: −1.645 for one tail, −1.96 for two. <a href="4-2-inference.html#column">Other levels</a>: read the column, then always make the critical value negative.</p></li>
         <li><b>Conclude</b>
-          <p>$z$ below the critical value? Reject H₀.</p></li>
+          <p>One tail: check the direction first. Signed-rank: H₁ says &gt;? $Q$ must be smaller. H₁ says &lt;? $P$ must be smaller. Rank-sum: the group H₁ says is lower must have the lower mean rank. If not, do not reject H₀.</p><p>$z$ below the critical value? Reject H₀.</p></li>
       </ol>
       <details class="extra"><summary>Watch out</summary>
         <ul>
@@ -90,7 +90,7 @@
   <details class="card" id="words">
     <summary><b>Wording</b> <span>Hypotheses and conclusion</span></summary>
     <div class="body">
-      <p>Always <b>population median</b>, never "mean" or $\mu$. Pairs: H₀ is population median before = population median after.</p>
+      <p>Always <b>population median</b>, never "mean" or $\mu$. Pairs: let $d=$ second − first. H₀: population median of $d$ = 0. H₁: population median of $d$ ≠, &lt; or &gt; 0.</p>
       <p>"There is <b>sufficient</b> evidence to suggest that …" If you accept H₀, <b>insufficient</b>. Never "proves".</p>
     </div>
   </details>
