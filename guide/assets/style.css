@@ -352,6 +352,7 @@ section.store { display: contents; }
 .look.say td { vertical-align: top; }
 .look.say td:first-child { width: 38%; color: var(--ink-2); }
 .look.tails { max-width: none; margin-top: 0.45rem; line-height: 1.35; }
+.look .nb { white-space: nowrap; }
 .look tr:first-child th { border-top: 0; color: var(--ink-2); font-weight: 400; }
 
 /* which-test picture chart: columns = shape of the data, rows = what you know. One colour per family of tests */

@@ -14,7 +14,7 @@
         <li><b>Critical value</b>
           <p>Signed-rank table, row $n$. More than 20 values? <a href="#S4">Big samples</a></p><table class="look tails"><tr><th>The question says</th><th>H₁</th><th>Line in the table</th></tr><tr><td>"difference", "the same", "is equal to"</td><td>≠ <b>two tails</b></td><td>Two-tailed</td></tr><tr><td>"more", "greater", "less", "reduced"</td><td>&gt; or &lt; <b>one tail</b></td><td>One-tailed</td></tr></table></li>
         <li><b>Conclude</b>
-          <p><b>Backwards:</b> reject H₀ if $T$ is <b>less than or equal to</b> the critical value.</p></li>
+          <p><b>Backwards:</b> reject H₀ if $T$ <b>≤</b> critical value. Equal still rejects. Never − or ±.</p></li>
       </ol>
       <details class="extra"><summary>Watch out</summary>
         <ul>
@@ -36,7 +36,7 @@
         <li><b>Critical value</b>
           <p>Rank-sum table, block $m$, row $n$. A group over 10? <a href="#S4">Big samples</a></p><table class="look tails"><tr><th>The question says</th><th>H₁</th><th>Line in the table</th></tr><tr><td>"difference", "the same", "is equal to"</td><td>≠ <b>two tails</b></td><td>Two-tailed</td></tr><tr><td>"more", "greater", "less", "reduced"</td><td>&gt; or &lt; <b>one tail</b></td><td>One-tailed</td></tr></table></li>
         <li><b>Conclude</b>
-          <p><b>Backwards:</b> reject H₀ if $W$ is <b>less than or equal to</b> the critical value.</p></li>
+          <p><b>Backwards:</b> reject H₀ if $W$ <b>≤</b> critical value. Equal still rejects. Never − or ±.</p></li>
       </ol>
       <details class="extra"><summary>Watch out</summary>
         <ul>
@@ -71,9 +71,9 @@
         <li><b>Test statistic</b>
           <div class="fm given">$$\begin{aligned}&\textbf{Signed-rank}\\&\text{mean }\tfrac14n(n+1)\\&\text{variance }\tfrac1{24}n(n+1)(2n+1)\\[4pt]&\textbf{Rank-sum}\\&\text{mean }\tfrac12m(m+n+1)\\&\text{variance }\tfrac1{12}mn(m+n+1)\end{aligned}$$</div><div class="fm learn">$$z=\frac{T+0.5-\text{mean}}{\sqrt{\text{variance}}}$$</div><p>Rank-sum: $W$ in place of $T$.</p></li>
         <li><b>Critical value</b>
-          <table class="look tails"><tr><th>The question says</th><th>H₁</th><th>Value at 5%</th></tr><tr><td>"difference", "the same", "is equal to"</td><td>≠ <b>two tails</b></td><td>−1.96</td></tr><tr><td>"more", "greater", "less", "reduced"</td><td>&gt; or &lt; <b>one tail</b></td><td>−1.645</td></tr></table><p><a href="4-2-inference.html#column">Other levels</a>: read the column, then always make the critical value negative.</p></li>
+          <table class="look tails"><tr><th>The question says</th><th>H₁</th><th>Reject H₀ at 5% when</th></tr><tr><td>"difference", "the same", "is equal to"</td><td>≠ <b>two tails</b></td><td><span class="nb">$z$ &lt; −1.96</span></td></tr><tr><td>"more", "greater", "less", "reduced"</td><td>&gt; or &lt; <b>one tail</b></td><td><span class="nb">$z$ &lt; −1.645</span></td></tr></table><p><a href="4-2-inference.html#column">Other levels</a>: read the column, then make it negative. Never +, because $T$ is the smaller total.</p></li>
         <li><b>Conclude</b>
-          <p>One tail: check the direction first. Signed-rank: H₁ says &gt;? $Q$ must be smaller. H₁ says &lt;? $P$ must be smaller. Rank-sum: the group H₁ says is lower must have the lower mean rank. If not, do not reject H₀.</p><p>$z$ below the critical value? Reject H₀.</p></li>
+          <p>One tail: check the direction first. Signed-rank: H₁ says &gt;? $Q$ must be smaller. H₁ says &lt;? $P$ must be smaller. Rank-sum: the group H₁ says is lower must have the lower mean rank. If not, do not reject H₀.</p></li>
       </ol>
       <details class="extra"><summary>Watch out</summary>
         <ul>
@@ -92,6 +92,7 @@
     <summary><b>Wording</b></summary>
     <div class="body">
       <p>Always <b>population median</b>, never "mean" or $\mu$. Pairs: let $d=$ second − first. H₀: population median of $d$ = 0. H₁: population median of $d$ ≠, &lt; or &gt; 0.</p>
+      <p>H₀ always has =. H₁ never has ≥ or ≤.</p>
       <p>"There is <b>sufficient</b> evidence to suggest that …" If you accept H₀, <b>insufficient</b>. Never "proves".</p>
     </div>
   </details>
