@@ -156,7 +156,8 @@ for (const u of units) {
 </header>`;
   let body;
   if (u.done) {
-    const src = u.modules.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+    const src = u.modules.map((f) => fs.readFileSync(f, "utf8")).join("\n")
+      .replace("{{reasons}}", () => fs.readFileSync(G("src/fs/_reasons.html"), "utf8")); // shared by the test units
     const where = path.relative(root, path.dirname(u.modules[0]));
     body = head + renderMath(focus ? "" : jumpIndex(src), where) + renderMath(src, where);
   } else {

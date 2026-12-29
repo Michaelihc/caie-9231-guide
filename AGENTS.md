@@ -153,16 +153,18 @@ understand, explain like I have ADHD". On these pages this section beats the Wri
 edge-case markup rules above; the syllabus/paper rule still holds.
 
 - One thing at a time. A page is a list of closed cards; opening one closes the others. No index box, no legend.
-- One pattern everywhere: `intro` (one `big` line), "Question types" cards, "Help" cards. All cards look the same:
-  short title, one-line subtitle, numbered `moves`, at most one closed `extra` called "Watch out".
+- One pattern everywhere: `intro` (one `big` line), question cards, "Help" cards. All cards look the same:
+  title only, numbered `moves`, at most one closed `extra` called "Watch out".
 - Every test has the same four steps: Hypotheses, Test statistic, Critical value (sign test: Probability), Conclude.
 - No repetition (user asked): say a thing once per page and link to it. No separate formula list; `fm learn` marks what
   is not in MF19, `fm given` what is. So no Word equation or Settle on these pages.
 - Full, short sentences. No ⇒ chains.
 - Help cards have no `name`, so the test card stays open. guide.js shows a fixed Back button after any card link.
-- One layout on the test units (user asked): the which-test chart `_which.html` is the sidebar (`"menu"` in `units.json`)
-  and the page shows only the chosen test, no list of question types. Every question card on these units needs a box in
-  the chart, and has a title only (no subtitle). Under 760px the chart sits above the test, with a Back to chart button.
+- One layout (user asked): each unit has a menu in the sidebar (`"menu"` in `units.json`): the which-test chart
+  `_which.html` on 4.2 to 4.4, `_crv.html` on 4.1, `_pgf.html` on 4.5. The page shows only the chosen card, so every
+  question card needs a box in the menu. Under 760px the menu sits above the card, with a Back to chart button.
+- Assumptions and reasons live in `_reasons.html` (`{{reasons}}` on 4.2 to 4.4), "show that" working in the `show` cards.
+  Use mark scheme wording, and list answers the mark schemes give B0.
 - Every card id is a link target; links open the card.
 
 ## Workflow per unit

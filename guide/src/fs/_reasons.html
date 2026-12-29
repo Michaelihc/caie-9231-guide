@@ -1,0 +1,38 @@
+  <!-- Wording from the 2020 to 2026 mark schemes. The "No mark" lines are ones they list as B0. -->
+  <details class="card" id="assume" name="card">
+    <summary><b>State an assumption</b></summary>
+    <div class="body">
+      <p>Always say <b>population</b>. For pairs, say <b>population of differences</b>.</p>
+      <table class="look say"><tr><th>Test</th><th>Write this</th></tr>
+        <tr><td>One-sample t, or its confidence interval</td><td>The population is normally distributed.</td></tr>
+        <tr><td>Paired t</td><td>The population of differences is normally distributed.</td></tr>
+        <tr><td>Two-sample t</td><td>Both populations are normally distributed. They have equal variances.</td></tr>
+        <tr><td>Two-sample z</td><td>No assumption needed. The sample sizes are large, so the central limit theorem applies.</td></tr>
+        <tr><td>Signed-rank, one group</td><td>The population distribution is symmetric about the median.</td></tr>
+        <tr><td>Signed-rank, pairs</td><td>The population of differences is symmetric about the median.</td></tr>
+        <tr><td>Rank-sum</td><td>The two population distributions have a similar shape.</td></tr></table>
+      <div class="fm no"><p>"The <b>data</b> is normal."</p><p>"The population <b>mean</b> is normal."</p><p>"The distribution is symmetric." It must say <b>about the median</b>.</p></div>
+    </div>
+  </details>
+
+  <details class="card" id="why" name="card">
+    <summary><b>Give a reason</b></summary>
+    <div class="body">
+      <h3>Choosing a test</h3>
+      <table class="look say"><tr><th>Question</th><th>Write this</th></tr>
+        <tr><td>Why Wilcoxon, not t?</td><td>The population is not known to be normal. Pairs: the population of differences is not known to be normal.</td></tr>
+        <tr><td>Why signed-rank, not a sign test?</td><td>It takes the magnitude of the differences from the median into account.</td></tr>
+        <tr><td>Why might signed-rank be wrong here?</td><td>The data has outliers (or is skewed), so the population may not be symmetrical.</td></tr>
+        <tr><td>Why might paired t be wrong here?</td><td>The population of differences may not be normally distributed. Use a Wilcoxon matched-pairs signed-rank test instead.</td></tr>
+        <tr><td>Why not a paired test?</td><td>They are not the same people, so the samples cannot be paired up.</td></tr>
+        <tr><td>Why use pairs?</td><td>It controls for differences between the people.</td></tr>
+        <tr><td>Would t and Wilcoxon agree?</td><td>Not always. The t-test assumes normal distributions with equal variances, which may not be true.</td></tr></table>
+      <h3>Other 1 or 2 mark questions</h3>
+      <table class="look say"><tr><th>Question</th><th>Write this</th></tr>
+        <tr><td>Use the interval to explain why there is no evidence of a difference</td><td>Zero lies inside the confidence interval.</td></tr>
+        <tr><td>Is the experiment valid?</td><td>Everyone did the tests in the same order, so practice or tiredness could change the second result.</td></tr>
+        <tr><td>Why might binomial not fit?</td><td>The trials may not be independent, or the probability of success may not be constant. Say why, using the story.</td></tr>
+        <tr><td>Why might Poisson fit? Mean 2.4, standard deviation 1.5</td><td>Variance = 1.5² = 2.25. The mean is approximately equal to the variance.</td></tr>
+        <tr><td>A value was wrong. Same conclusion?</td><td>Work out the new test statistic. Compare it with the critical value again, then say if it changes.</td></tr></table>
+    </div>
+  </details>

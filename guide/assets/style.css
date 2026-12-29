@@ -337,6 +337,9 @@ section.store { display: contents; }
 .fm.learn::after, .fm.given::after { display: block; font-size: var(--s-0); color: var(--ink-2); }
 .fm.learn::after { content: "★ Learn this"; }
 .fm.given::after { content: "In MF19"; }
+.fm.no { border-left-color: #d9534f; }
+.fm.no::before { display: block; font-weight: 600; content: "✗ No mark for"; }
+.fm.no.lose::before { content: "✗ Can lose a mark"; }
 .focus { --hl-mark: #e2b800; }
 
 .extra { border-top: 1px solid var(--rule); padding-top: 0.6rem; }
@@ -345,6 +348,9 @@ section.store { display: contents; }
 
 .look { border-collapse: collapse; width: 100%; max-width: 24rem; }
 .look :is(th, td) { text-align: left; padding: 0.3rem 0.8rem 0.3rem 0; border-top: 1px solid var(--rule); }
+.look.say { max-width: none; }
+.look.say td { vertical-align: top; }
+.look.say td:first-child { width: 38%; color: var(--ink-2); }
 .look.tails { max-width: none; margin-top: 0.45rem; line-height: 1.35; }
 .look tr:first-child th { border-top: 0; color: var(--ink-2); font-weight: 400; }
 

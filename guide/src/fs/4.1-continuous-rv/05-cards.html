@@ -3,9 +3,8 @@
 </section>
 
 <section>
-  <h2>Question types</h2>
   <details class="card" id="S1" name="card">
-    <summary><b>Find $k$</b> <span>A letter in the function</span></summary>
+    <summary><b>Find $k$</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Integrate each piece</b>
@@ -23,7 +22,7 @@
   </details>
 
   <details class="card" id="S2" name="card">
-    <summary><b>Find the CDF</b> <span>$F$ from $f$</span></summary>
+    <summary><b>Find the CDF</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>First piece</b>
@@ -43,7 +42,7 @@
   </details>
 
   <details class="card" id="S6" name="card">
-    <summary><b>Sketch the PDF</b> <span>Draw $f$</span></summary>
+    <summary><b>Sketch the PDF</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Get $f$</b>
@@ -57,7 +56,7 @@
   </details>
 
   <details class="card" id="S3" name="card">
-    <summary><b>Find a probability or median</b> <span>Also quartiles and percentiles</span></summary>
+    <summary><b>Find a probability or median</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Probability</b>
@@ -76,7 +75,7 @@
   </details>
 
   <details class="card" id="S4" name="card">
-    <summary><b>Find E or Var</b> <span>Including things like $\text E(\sqrt X)$</span></summary>
+    <summary><b>Find E or Var</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Mean</b>
@@ -97,7 +96,7 @@
   </details>
 
   <details class="card" id="S5" name="card">
-    <summary><b>PDF of $Y=X^2$</b> <span>A new variable made from $X$</span></summary>
+    <summary><b>PDF of $Y=X^2$</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>CDF of $X$</b>
@@ -117,6 +116,26 @@
           <li>$X$ can be negative: $F(\sqrt y)-F(-\sqrt y)$. It starts at $y=0$ if $X$ can be 0. For $-1\le x\le2$ there are two pieces, joining at $y=1$.</li>
         </ul>
       </details>
+    </div>
+  </details>
+
+  <details class="card" id="show" name="card">
+    <summary><b>Show that: exact working</b></summary>
+    <div class="body">
+      <p>The answer is given, so the marks are for the working. Write every line.</p>
+      <ol class="moves">
+        <li><b>Show that k = 1/9</b>
+          <p>$f(x)=kx^2$ for $0\le x\le3$. Total area is 1:</p>
+          <div class="fm">$$\int_0^3kx^2\,dx=1$$$$\left[\tfrac13kx^3\right]_0^3=1$$$$9k=1$$$$k=\tfrac19$$</div></li>
+        <li><b>Verify that the median is 3</b>
+          <p>Put 3 into $F$. You must reach 0.5:</p>
+          <div class="fm">$$F(3)=\tfrac1{12}(3)^2-\tfrac1{108}(3)^3=\tfrac34-\tfrac14=\tfrac12$$</div></li>
+        <li><b>Is the median of Y bigger than the median of X?</b>
+          <p>Put the median of $X$ into the CDF of $Y$:</p>
+          <div class="fm">$$G(m)=0.379\lt0.5$$</div>
+          <p>"So the median of $Y$ is greater than the median of $X$."</p></li>
+      </ol>
+      <div class="fm no lose"><p>A CDF without "0 before" and "1 after".</p><p>A PDF without "0 otherwise".</p><p>A missing range on any piece.</p></div>
     </div>
   </details>
 </section>

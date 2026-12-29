@@ -3,9 +3,8 @@
 </section>
 
 <section>
-  <h2>Question types</h2>
   <details class="card" id="S1" name="card">
-    <summary><b>Find the PGF</b> <span>Of heads, red balls, sixes</span></summary>
+    <summary><b>Find the PGF</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Probabilities</b>
@@ -26,7 +25,7 @@
   </details>
 
   <details class="card" id="S2" name="card">
-    <summary><b>Find E and Var</b> <span>Using the PGF</span></summary>
+    <summary><b>Find E and Var</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Differentiate twice</b>
@@ -38,7 +37,7 @@
   </details>
 
   <details class="card" id="S3" name="card">
-    <summary><b>PGF of a total</b> <span>Adding variables</span></summary>
+    <summary><b>PGF of a total</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>PGF of each part</b>
@@ -59,7 +58,7 @@
   </details>
 
   <details class="card" id="S4" name="card">
-    <summary><b>Read a PGF</b> <span>Find P(X = 4), or find $k$</span></summary>
+    <summary><b>Read a PGF</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Find $k$</b>
@@ -74,9 +73,48 @@
           <li>Fraction: use the binomial series. $\dfrac1{(4-3t)^2}=\frac1{16}\left(1-\frac34t\right)^{-2}$.</li>
           <li>$t^2$ in front adds 2 to every power.</li>
           <li>P(X &gt; 4) = 1 − (numbers in front of $t^0$ to $t^4$).</li>
-          <li>Most probable value: the <b>power</b> with the biggest number in front.</li>
         </ul>
       </details>
+    </div>
+  </details>
+
+  <details class="card" id="show" name="card">
+    <summary><b>Prove a formula</b></summary>
+    <div class="body">
+      <p>The answer is given, so the marks are for the working. Write every line.</p>
+      <h3>Binomial, B(n, p)</h3>
+      <ol class="moves">
+        <li><b>PGF is $(q+pt)^n$</b>
+          <div class="fm">$$\text P(X=r)=\binom nr p^rq^{n-r}$$$$G(t)=\sum_{r=0}^n\binom nr p^rq^{n-r}t^r$$$$=\sum_{r=0}^n\binom nr(pt)^rq^{n-r}$$$$=(q+pt)^n$$</div>
+          <p>You must show the line with $p$ and $t$ together.</p></li>
+        <li><b>E(X) = np</b>
+          <div class="fm">$$G'(t)=np(q+pt)^{n-1}$$$$\text E(X)=G'(1)=np(q+p)^{n-1}=np$$</div>
+          <p>Write "because $q+p=1$".</p></li>
+        <li><b>Var(X) = np(1 − p)</b>
+          <div class="fm">$$G''(t)=n(n-1)p^2(q+pt)^{n-2}$$$$\text{Var}(X)=n(n-1)p^2+np-(np)^2$$$$=np-np^2=np(1-p)$$</div></li>
+      </ol>
+      <h3>Geometric, Geo(p)</h3>
+      <ol class="moves">
+        <li><b>PGF is $\dfrac{pt}{1-qt}$</b>
+          <div class="fm">$$\text P(X=r)=pq^{r-1}$$$$G(t)=\sum_{r=1}^\infty pq^{r-1}t^r=pt\sum_{r=1}^\infty(qt)^{r-1}$$$$=\frac{pt}{1-qt}$$</div>
+          <p>Write "geometric series, first term $pt$, common ratio $qt$".</p></li>
+        <li><b>E(X) = 1/p</b>
+          <div class="fm">$$G'(t)=\frac p{(1-qt)^2}$$$$G'(1)=\frac p{p^2}=\frac1p$$</div>
+          <p>Because $1-q=p$.</p></li>
+        <li><b>Var(X) = q/p²</b>
+          <div class="fm">$$G''(t)=\frac{2pq}{(1-qt)^3}$$$$G''(1)=\frac{2pq}{p^3}=\frac{2q}{p^2}$$$$\text{Var}(X)=\frac{2q}{p^2}+\frac1p-\frac1{p^2}$$$$=\frac{2q+p-1}{p^2}=\frac q{p^2}$$</div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="card" id="why" name="card">
+    <summary><b>Explain</b></summary>
+    <div class="body">
+      <table class="look say"><tr><th>Question</th><th>Write this</th></tr>
+        <tr><td>Why is $G_X(t)\times G_Y(t)$ wrong for the total?</td><td>$X$ and $Y$ are not independent.</td></tr>
+        <tr><td>Where does $3a+b=1$ come from?</td><td>$G(1)=1$, because the total probability is 1.</td></tr>
+        <tr><td>Name the distribution of $\left(\frac13+\frac23t\right)^{10}$</td><td>It has the form $(q+pt)^n$, so it is B(10, ⅔).</td></tr>
+        <tr><td>State the most probable value</td><td>Expand first. The answer is the <b>power</b> of $t$ with the largest number in front.</td></tr></table>
     </div>
   </details>
 </section>
@@ -84,7 +122,7 @@
 <section>
   <h2>Help</h2>
   <details class="card" id="F4">
-    <summary><b>Ready-made PGFs</b> <span>Learn these</span></summary>
+    <summary><b>Ready-made PGFs</b></summary>
     <div class="body">
       <div class="fm learn"><p>Binomial</p>$$(q+pt)^n$$</div><div class="fm learn"><p>Geometric</p>$$\frac{pt}{1-qt}$$</div><div class="fm learn"><p>Poisson</p>$$e^{\lambda(t-1)}$$</div><div class="fm learn"><p>Uniform, 1 to $n$</p>$$\frac{t(1-t^n)}{n(1-t)}$$</div>
     </div>
