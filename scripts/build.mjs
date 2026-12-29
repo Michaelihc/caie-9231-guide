@@ -150,7 +150,7 @@ for (const f of fs.readdirSync(path.join(katexDir, "fonts"))) {
 for (const u of units) {
   const focus = u.part.layout === "focus";
   const head = `<header class="top">
-  <span class="course">9231 ${u.part.paper}, syllabus ${u.num}</span>
+  ${focus ? "" : `<span class="course">9231 ${u.part.paper}, syllabus ${u.num}</span>`}
   <h1>${esc(u.title)}</h1>
   ${u.done && !focus ? KEY : ""}
 </header>`;

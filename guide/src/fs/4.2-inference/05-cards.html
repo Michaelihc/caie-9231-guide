@@ -4,7 +4,7 @@
 
 <section>
   <details class="card" id="S1" name="card">
-    <summary><b>One-sample $t$-test</b> <span>One group, normal</span></summary>
+    <summary><b>One-sample $t$-test</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Hypotheses</b>
@@ -25,7 +25,7 @@
   </details>
 
   <details class="card" id="S2" name="card">
-    <summary><b>Paired $t$-test</b> <span>Same people twice, differences normal</span></summary>
+    <summary><b>Paired $t$-test</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Hypotheses</b>
@@ -47,7 +47,7 @@
   </details>
 
   <details class="card" id="S3" name="card">
-    <summary><b>Two-sample $t$-test</b> <span>Two small groups, normal, equal variances</span></summary>
+    <summary><b>Two-sample $t$-test</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Hypotheses</b>
@@ -62,6 +62,7 @@
       <details class="extra"><summary>Watch out</summary>
         <ul>
           <li>Assumptions: both populations are normal, with equal variances.</li>
+          <li>$\sigma^2$ given? Use $z$, even for small groups. You only need $t$ when $s^2$ is an estimate.</li>
           <li>"More than 0.3 higher": H₀ is $\mu_A-\mu_B=0.3$. Take 0.3 off the top of $t$.</li>
         </ul>
       </details>
@@ -69,7 +70,7 @@
   </details>
 
   <details class="card" id="S4" name="card">
-    <summary><b>Two-sample $z$-test</b> <span>Two groups, both over 30</span></summary>
+    <summary><b>Two-sample $z$-test</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Hypotheses</b>
@@ -83,7 +84,7 @@
       </ol>
       <details class="extra"><summary>Watch out</summary>
         <ul>
-          <li>Population variances given? Use them instead of $s^2$. Small samples then need normal populations.</li>
+          <li>$\sigma^2$ given? Use it instead of $s^2$.</li>
           <li>No need to assume normal: the samples are large, so the central limit theorem applies.</li>
           <li>"More than 0.3 higher": take 0.3 off the top of $z$.</li>
           <li>"For which α is there evidence?" α is at least the tail area: $1-\Phi(z)$ for &gt;, $\Phi(z)$ for &lt;, $2(1-\Phi(|z|))$ for ≠.</li>
@@ -93,7 +94,7 @@
   </details>
 
   <details class="card" id="S5" name="card">
-    <summary><b>Confidence interval</b> <span>A range for the mean, or for a difference</span></summary>
+    <summary><b>Confidence interval</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Pick the test</b>
@@ -114,7 +115,7 @@
 <section>
   <h2>Help</h2>
   <details class="card" id="column">
-    <summary><b>Which column?</b> <span>Critical values</span></summary>
+    <summary><b>Which column?</b></summary>
     <div class="body">
       <table class="look"><tr><th>Level</th><th>One tail (&lt; or &gt;)</th><th>Two tails (≠)</th></tr><tr><td>10%</td><td>0.90</td><td>0.95</td></tr><tr><td>5%</td><td>0.95</td><td>0.975</td></tr><tr><td>2.5%</td><td>0.975</td><td></td></tr><tr><td>2%</td><td></td><td>0.99</td></tr><tr><td>1%</td><td>0.99</td><td>0.995</td></tr></table>
       <p>Confidence interval: 90% is 0.95, 95% is 0.975, 99% is 0.995.</p>
@@ -123,7 +124,7 @@
   </details>
 
   <details class="card" id="words">
-    <summary><b>Wording</b> <span>Hypotheses and conclusion</span></summary>
+    <summary><b>Wording</b></summary>
     <div class="body">
       <p>H₀ always has =. H₁ never has ≥ or ≤.</p>
       <p>In words, say <b>population mean</b>.</p>

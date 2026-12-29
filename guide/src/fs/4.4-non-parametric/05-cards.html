@@ -4,7 +4,7 @@
 
 <section>
   <details class="card" id="S2" name="card">
-    <summary><b>Wilcoxon signed-rank</b> <span>One group or pairs, symmetric</span></summary>
+    <summary><b>Wilcoxon signed-rank</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Hypotheses</b>
@@ -12,7 +12,7 @@
         <li><b>Test statistic</b>
           <p>Subtract. One group: value − claimed median. Pairs: second − first.</p><p>Rank the sizes, smallest is 1. Put the signs back.</p><div class="fm given">$$\begin{aligned}P&=\text{total of }{+}\text{ ranks}\\Q&=\text{total of }{-}\text{ ranks}\\T&=\text{the smaller one}\end{aligned}$$</div><p>Check: $P+Q=\frac12n(n+1)$.</p></li>
         <li><b>Critical value</b>
-          <p>Signed-rank table, row $n$. Read the level from the "One-tailed" or "Two-tailed" line at the top. More than 20 values? <a href="#S4">Big samples</a></p></li>
+          <p>Signed-rank table, row $n$. H₁ has ≠? Use the "Two-tailed" line. More than 20 values? <a href="#S4">Big samples</a></p></li>
         <li><b>Conclude</b>
           <p><b>Backwards:</b> reject H₀ if $T$ is <b>less than or equal to</b> the critical value.</p></li>
       </ol>
@@ -26,7 +26,7 @@
   </details>
 
   <details class="card" id="S3" name="card">
-    <summary><b>Wilcoxon rank-sum</b> <span>Two separate groups</span></summary>
+    <summary><b>Wilcoxon rank-sum</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Hypotheses</b>
@@ -34,7 +34,7 @@
         <li><b>Test statistic</b>
           <p>Rank everyone in one list, smallest is 1. $R_m$ is the rank total of the smaller group (size $m$).</p><div class="fm given">$$W=\text{smaller of }R_m\text{ and }m(n+m+1)-R_m$$</div></li>
         <li><b>Critical value</b>
-          <p>Rank-sum table, block $m$, row $n$. Read the level from the "One-tailed" or "Two-tailed" line at the top. A group over 10? <a href="#S4">Big samples</a></p></li>
+          <p>Rank-sum table, block $m$, row $n$. H₁ has ≠? Use the "Two-tailed" line. A group over 10? <a href="#S4">Big samples</a></p></li>
         <li><b>Conclude</b>
           <p><b>Backwards:</b> reject H₀ if $W$ is <b>less than or equal to</b> the critical value.</p></li>
       </ol>
@@ -47,7 +47,7 @@
   </details>
 
   <details class="card" id="S1" name="card">
-    <summary><b>Sign test</b> <span>One group or pairs, any shape</span></summary>
+    <summary><b>Sign test</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Hypotheses</b>
@@ -63,7 +63,7 @@
   </details>
 
   <details class="card" id="S4" name="card">
-    <summary><b>Wilcoxon, big samples</b> <span>Too big for the table</span></summary>
+    <summary><b>Wilcoxon, big samples</b></summary>
     <div class="body">
       <ol class="moves">
         <li><b>Hypotheses</b>
@@ -88,7 +88,7 @@
 <section>
   <h2>Help</h2>
   <details class="card" id="words">
-    <summary><b>Wording</b> <span>Hypotheses and conclusion</span></summary>
+    <summary><b>Wording</b></summary>
     <div class="body">
       <p>Always <b>population median</b>, never "mean" or $\mu$. Pairs: let $d=$ second − first. H₀: population median of $d$ = 0. H₁: population median of $d$ ≠, &lt; or &gt; 0.</p>
       <p>"There is <b>sufficient</b> evidence to suggest that …" If you accept H₀, <b>insufficient</b>. Never "proves".</p>
@@ -96,7 +96,7 @@
   </details>
 
   <details class="card" id="why">
-    <summary><b>Give a reason</b> <span>1-mark answers</span></summary>
+    <summary><b>Give a reason</b></summary>
     <div class="body">
       <p><b>Why not $t$?</b> The population (of differences) is not known to be normal.</p>
       <p><b>Why Wilcoxon, not a sign test?</b> It uses the size of the differences, not just the sign.</p>
