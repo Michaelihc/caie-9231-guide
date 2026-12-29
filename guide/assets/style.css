@@ -357,7 +357,8 @@ section.store { display: contents; }
 .map svg .a { fill: var(--ink); stroke: none; }
 .map svg .b { fill: var(--paper); stroke: var(--ink); }
 .map .band { grid-column: 1 / -1; margin: 0.7rem 0 0; color: var(--ink-2); }
-.map .band b { color: var(--ink); margin-right: 0.4rem; }
+.chart > .band { color: var(--ink-2); }
+:is(.map, .chart) > .band b { color: var(--ink); margin-right: 0.4rem; }
 .map > div:not(.shape) { display: grid; gap: 0.5rem; }
 .map a { display: grid; place-content: center; text-align: center; min-height: 3.4rem; padding: 0.4rem 0.3rem; border: 2px solid var(--t); border-radius: 8px; color: var(--ink); font-weight: 600; line-height: 1.2; text-decoration: none; }
 .map a:hover { background: var(--paper); }
