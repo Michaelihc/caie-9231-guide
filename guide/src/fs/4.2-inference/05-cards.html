@@ -1,0 +1,131 @@
+<section class="intro">
+  <p class="big">Is the gap between the sample mean and the claim too big to be luck?</p>
+</section>
+
+<section>
+  <details class="card" id="S1" name="card">
+    <summary><b>One-sample $t$-test</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Hypotheses</b>
+          <p>H₀: $\mu=250$. H₁: $\mu$ ≠, &lt; or &gt; 250.</p></li>
+        <li><b>Test statistic</b>
+          <div class="fm given">$$s^2=\frac1{n-1}\left(\sum x^2-\frac{(\sum x)^2}{n}\right)$$</div><p>Given $\sum(x-\bar x)^2$? Divide it by $n-1$.</p><div class="fm learn">$$t=\frac{\bar x-\text{claimed mean}}{s/\sqrt n}$$</div></li>
+        <li><b>Critical value</b>
+          <p>$t$ table, row $\nu=n-1$. It only prints + values, so add the − yourself.</p><table class="look tails"><tr><th>The question says</th><th>H₁</th><th>Column at 5%</th><th>Reject H₀ when</th></tr><tr><td>"more", "greater", "increased"</td><td>&gt; <b>one tail</b></td><td>0.95</td><td><span class="nb">$t$ &gt; value</span></td></tr><tr><td>"less", "reduced"</td><td>&lt; <b>one tail</b></td><td>0.95</td><td><span class="nb">$t$ &lt; −value</span></td></tr><tr><td>"difference", "the same", "is equal to"</td><td>≠ <b>two tails</b></td><td>0.975</td><td><span class="nb">$t$ &gt; value</span> or <span class="nb">$t$ &lt; −value</span></td></tr></table></li>
+        <li><b>Conclude</b>
+          <p>Say the result in words. <a href="#words">Wording</a></p></li>
+      </ol>
+      <div class="fm say"><p>The <b>population</b> is normally distributed.</p><p class="x">✗ No mark: "The <b>data</b> is normal", "The population <b>mean</b> is normal"</p></div>
+    </div>
+  </details>
+
+  <details class="card" id="S2" name="card">
+    <summary><b>Paired $t$-test</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Hypotheses</b>
+          <p>Let $d$ = before − after. H₀: $\mu_d=0$. H₁: $\mu_d$ ≠, &lt; or &gt; 0.</p></li>
+        <li><b>Test statistic</b>
+          <p>Subtract each pair. Find the mean and $s^2$ of the differences.</p><div class="fm learn">$$t=\frac{\bar d-0}{s_d/\sqrt n}$$</div></li>
+        <li><b>Critical value</b>
+          <p>$t$ table, row $\nu=\text{pairs}-1$. It only prints + values, so add the − yourself.</p><table class="look tails"><tr><th>The question says</th><th>H₁</th><th>Column at 5%</th><th>Reject H₀ when</th></tr><tr><td>"reduced" (before is bigger)</td><td>&gt; <b>one tail</b></td><td>0.95</td><td><span class="nb">$t$ &gt; value</span></td></tr><tr><td>"increased" (after is bigger)</td><td>&lt; <b>one tail</b></td><td>0.95</td><td><span class="nb">$t$ &lt; −value</span></td></tr><tr><td>"difference", "the same", "is equal to"</td><td>≠ <b>two tails</b></td><td>0.975</td><td><span class="nb">$t$ &gt; value</span> or <span class="nb">$t$ &lt; −value</span></td></tr></table></li>
+        <li><b>Conclude</b>
+          <p>Say the result in words. <a href="#words">Wording</a></p></li>
+      </ol>
+      <div class="fm say"><p>The <b>population of differences</b> is normally distributed.</p><p class="x">✗ No mark: "The <b>data</b> is normal", "The population <b>mean</b> is normal"</p></div>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>"Reduced by at least 5" or "by more than 5": use 5 instead of 0 in H₀, H₁ and $t$.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S3" name="card">
+    <summary><b>Two-sample $t$-test</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Hypotheses</b>
+          <p>H₀: $\mu_A=\mu_B$. H₁: $\mu_A$ ≠, &lt; or &gt; $\mu_B$.</p></li>
+        <li><b>Test statistic</b>
+          <div class="fm given">$$s^2=\frac{\sum(x_1-\bar x_1)^2+\sum(x_2-\bar x_2)^2}{n_1+n_2-2}$$</div><p>Each sum is $\sum x^2-\frac{(\sum x)^2}{n}$, or $(n-1)s^2$ for that group.</p><div class="fm learn">$$t=\frac{\bar x_1-\bar x_2}{s\sqrt{\frac1{n_1}+\frac1{n_2}}}$$</div></li>
+        <li><b>Critical value</b>
+          <p>$t$ table, row $\nu=n_1+n_2-2$. It only prints + values, so add the − yourself.</p><table class="look tails"><tr><th>The question says</th><th>H₁</th><th>Column at 5%</th><th>Reject H₀ when</th></tr><tr><td>A is "more", "greater"</td><td>&gt; <b>one tail</b></td><td>0.95</td><td><span class="nb">$t$ &gt; value</span></td></tr><tr><td>A is "less", "lower"</td><td>&lt; <b>one tail</b></td><td>0.95</td><td><span class="nb">$t$ &lt; −value</span></td></tr><tr><td>"difference", "the same", "is equal to"</td><td>≠ <b>two tails</b></td><td>0.975</td><td><span class="nb">$t$ &gt; value</span> or <span class="nb">$t$ &lt; −value</span></td></tr></table></li>
+        <li><b>Conclude</b>
+          <p>Say the result in words. <a href="#words">Wording</a></p></li>
+      </ol>
+      <div class="fm say"><p>Both <b>populations</b> are normally distributed.</p><p>They have <b>equal variances</b>.</p><p class="x">✗ No mark: "The <b>data</b> is normal", "The population <b>mean</b> is normal"</p></div>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>$\sigma^2$ given? Use $z$, even for small groups. You only need $t$ when $s^2$ is an estimate.</li>
+          <li>"More than 0.3 higher": H₀ is $\mu_A-\mu_B=0.3$. Take 0.3 off the top of $t$.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S4" name="card">
+    <summary><b>Two-sample $z$-test</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Hypotheses</b>
+          <p>H₀: $\mu_A=\mu_B$. H₁: $\mu_A$ ≠, &lt; or &gt; $\mu_B$.</p></li>
+        <li><b>Test statistic</b>
+          <div class="fm given">$$s^2=\frac1{n-1}\left(\sum x^2-\frac{(\sum x)^2}{n}\right)$$</div><p>One $s^2$ for each group. Given $\sum(x-\bar x)^2$? Divide it by $n-1$.</p><div class="fm learn">$$z=\frac{\bar x_1-\bar x_2}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}$$</div></li>
+        <li><b>Critical value</b>
+          <p>Small table under the normal table, MF19 page 10.</p><table class="look tails"><tr><th>The question says</th><th>H₁</th><th>Reject H₀ at 5% when</th></tr><tr><td>A is "more", "greater"</td><td>&gt; <b>one tail</b></td><td><span class="nb">$z$ &gt; 1.645</span></td></tr><tr><td>A is "less", "lower"</td><td>&lt; <b>one tail</b></td><td><span class="nb">$z$ &lt; −1.645</span></td></tr><tr><td>"difference", "the same", "is equal to"</td><td>≠ <b>two tails</b></td><td><span class="nb">$z$ &gt; 1.96</span> or <span class="nb">$z$ &lt; −1.96</span></td></tr></table></li>
+        <li><b>Conclude</b>
+          <p>Say the result in words. <a href="#words">Wording</a></p></li>
+      </ol>
+      <div class="fm say"><p>None needed. The sample sizes are large, so the <b>central limit theorem</b> applies.</p></div>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>$\sigma^2$ given? Use it instead of $s^2$.</li>
+          <li>"More than 0.3 higher": take 0.3 off the top of $z$.</li>
+          <li>"For which α is there evidence?" α is at least the tail area: $1-\Phi(z)$ for &gt;, $\Phi(z)$ for &lt;, $2(1-\Phi(|z|))$ for ≠.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S5" name="card">
+    <summary><b>Confidence interval</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Pick the test</b>
+          <p>Same choice as the chart.</p></li>
+        <li><b>Work it out</b>
+          <div class="fm learn">$$\text{estimate}\pm\text{critical value}\times\text{standard error}$$</div><p>Estimate: $\bar x$, $\bar d$ or $\bar x_1-\bar x_2$. Standard error: the bottom of that test's fraction.</p></li>
+      </ol>
+      <div class="fm say"><p>Same as the test you picked. One group with $t$: the <b>population</b> is normally distributed.</p></div>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>Given the interval: the middle is $\bar x$. Half the width is critical value × $\frac s{\sqrt n}$, which gives $s$.</li>
+          <li>Is the H₀ value inside a 95% interval? Then accept H₀ in a 5% two-tail test.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+{{reasons}}</section>
+
+<section>
+  <h2>Help</h2>
+  <details class="card" id="column">
+    <summary><b>Which column?</b></summary>
+    <div class="body">
+      <table class="look"><tr><th>Level</th><th>One tail (&lt; or &gt;)</th><th>Two tails (≠)</th></tr><tr><td>10%</td><td>0.90</td><td>0.95</td></tr><tr><td>5%</td><td>0.95</td><td>0.975</td></tr><tr><td>2.5%</td><td>0.975</td><td></td></tr><tr><td>2%</td><td></td><td>0.99</td></tr><tr><td>1%</td><td>0.99</td><td>0.995</td></tr></table>
+      <p>Confidence interval: 90% is 0.95, 95% is 0.975, 99% is 0.995.</p>
+    </div>
+  </details>
+
+  <details class="card" id="words">
+    <summary><b>Wording</b></summary>
+    <div class="body">
+      <p>H₀ always has =. H₁ never has ≥ or ≤.</p>
+      <p>In words, say <b>population mean</b>.</p>
+      <p>"There is <b>sufficient</b> evidence to suggest that the mean is less than 250." If you accept H₀, <b>insufficient</b>. Never "proves".</p>
+    </div>
+  </details>
+</section>

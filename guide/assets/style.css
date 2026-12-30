@@ -70,6 +70,17 @@ h2 small { font-size: var(--s-0); font-weight: 400; color: var(--ink-2); }
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 .nomf .hl .katex-display { margin: 0.15rem 0; }
+/* multi-line text box: highlight each wrapped line, like a marker */
+.nomf .hl.lines { background: none; padding: 0; }
+.nomf .hl.lines p { margin: 0.1rem 0; }
+.nomf .hl.lines > p > span {
+  background: linear-gradient(100deg, transparent 0.4%, var(--hl) 1.2%, var(--hl) 98.4%, transparent 99.4%);
+  background-size: 100% 78%; background-position: 0 60%; background-repeat: no-repeat;
+  padding: 0 0.3rem; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
+.fx[aria-expanded="true"] > .fx-tip { display: none !important; }
+[hidden] { display: none !important; }
 
 /* skills */
 .uses { font-size: var(--s-0); color: var(--ink-2); margin-left: 0.4rem; font-weight: 400; }
@@ -230,7 +241,7 @@ code { font-size: 0.9em; }
 /* skill trigger: what the question looks like */
 .trigger { margin: 0.25rem 0 0.1rem; font-size: var(--s-0); color: var(--ink-2); }
 .trigger b { color: var(--pen); font-weight: 600; }
-.fx[aria-expanded="true"] > .fx-tip { display: none !important; }
+.fx[aria-expanded="true"] > .fx-tip { display: none; }
 
 /* unit whose formulas live only as chips: hide the store section */
 section.store { display: contents; }
@@ -269,6 +280,154 @@ section.store { display: contents; }
 .solve-steps .w { display: block; color: var(--ink-2); font-size: var(--s-0); }
 
 /* author display rules must not override the hidden attribute */
-[hidden] { display: none !important; }
+[hidden] { display: none; }
 .solve-warm { position: absolute; visibility: hidden; pointer-events: none; left: 0; top: 0; height: 0; overflow: hidden; }
 .solve-line.pass { opacity: 0.26; transition-duration: 0.2s; }
+
+/* ---- focus layout (part "layout": "focus" in units.json): one card open at a time ---- */
+.focus { line-height: 1.6; }
+.focus main { max-width: 42rem; gap: 2.4rem; }
+.focus .crumbs { display: none; }
+.focus .top { border: 0; padding: 0; }
+.focus h2 { font-size: var(--s-1); font-weight: 600; color: var(--ink-2); margin-bottom: 0.7rem; }
+.focus :is(.intro, .moves, .extra ul), .card > .body { grid-template-columns: minmax(0, 1fr); }
+.focus .intro { margin-top: -1.4rem; display: grid; gap: 0.6rem; }
+.focus .intro p { margin: 0; }
+.focus .big { font-size: 1.35rem; line-height: 1.35; text-wrap: balance; }
+
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; scroll-margin-top: 1rem; }
+.card + .card { margin-top: 0.6rem; }
+.card > summary { padding: 0.85rem 1.1rem; display: grid; gap: 0.05rem; border-radius: 10px; }
+.card > summary { position: relative; padding-right: 2.8rem; }
+.card > summary::before, .card[open] > summary::before {
+  content: ""; position: absolute; right: 1.3rem; top: 50%; width: 0.5rem; height: 0.5rem; margin-top: -0.4rem;
+  border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.card[open] > summary::before { transform: translateY(0.25rem) rotate(225deg); }
+.card > summary b { font-size: 1.15rem; font-weight: 600; }
+.card > summary span:not(.katex, .katex *) { color: var(--ink-2); }
+.card > summary:hover b { color: var(--pen); }
+.card[open] { border-color: var(--pen); }
+.card[open] > summary b { color: var(--pen); }
+.card > .body { padding: 0 1.1rem 1.1rem; display: grid; gap: 0.8rem; }
+.card .body > p { margin: 0; }
+.back-btn { position: fixed; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 5; font: inherit; font-weight: 600; color: var(--paper); background: var(--pen); border: 0; border-radius: 99px; padding: 0.65rem 1.4rem; box-shadow: 0 3px 14px rgb(0 0 0 / 0.35); cursor: pointer; }
+.back-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media print { .back-btn { display: none; } }
+.focus main { padding-bottom: 5rem; }
+/* title of the open card stays pinned, so it can be closed from anywhere */
+.card[open] > summary { position: sticky; top: 0; z-index: 2; background: var(--panel); }
+.card .item { scroll-margin-top: 6rem; }
+.card h3 { font-size: var(--s-1); margin: 0.4rem 0 -0.5rem; }
+
+.moves { list-style: none; margin: 0.2rem 0 0; padding: 0; counter-reset: move; display: grid; gap: 1.25rem; }
+.moves > li { counter-increment: move; position: relative; padding-left: 2.4rem; }
+.moves > li::before {
+  content: counter(move); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; line-height: 1.6rem;
+  text-align: center; border-radius: 50%; background: var(--pen); color: var(--paper); font-weight: 700; font-size: var(--s-0);
+}
+.moves p { margin: 0.2rem 0 0; }
+
+/* formula inside a step. learn = not in MF19 (the only yellow thing), given = in MF19 */
+.fm { margin-top: 0.45rem; padding: 0.35rem 0.8rem; border-left: 4px solid var(--rule); background: var(--paper); border-radius: 0 6px 6px 0; }
+.fm > p { margin: 0.2rem 0; }
+.fm.learn { border-left-color: var(--hl-mark); }
+.fm.learn::after, .fm.given::after { display: block; font-size: var(--s-0); color: var(--ink-2); }
+.fm.learn::after { content: "★ Learn this"; }
+.fm.given::after { content: "In MF19"; }
+.fm.no { border-left-color: #d9534f; }
+.fm.no::before { display: block; font-weight: 600; content: "✗ No mark for"; }
+.fm.no.lose::before { content: "✗ Can lose a mark"; }
+.fm.say { margin-top: 1rem; border-left-color: var(--pen); }
+.fm.say::before { display: block; font-weight: 600; content: "If it asks for an assumption"; }
+.fm.say .x { color: var(--ink-2); }
+.fm.eg { background: none; border-left-style: dotted; }
+.fm.eg::before { content: "Example"; font-size: var(--s-0); color: var(--ink-2); }
+/* f to F to G to g picture above the cards of 4.1 */
+.chain { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; max-width: 34rem; line-height: 1.2; }
+.chain small { font-size: 0.75rem; color: var(--ink-2); }
+.chain .fn { display: grid; justify-items: center; gap: 0.15rem; white-space: nowrap; }
+.chain .to { display: grid; justify-items: center; text-align: center; color: var(--pen); }
+.chain i { font-style: normal; line-height: 1; }
+@media (max-width: 520px) { .chain { gap: 0.1rem; } .chain small { font-size: 0.68rem; } }
+.focus { --hl-mark: #e2b800; }
+
+.extra { border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.extra > summary { color: var(--ink-2); }
+.extra ul { margin: 0.5rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+.look { border-collapse: collapse; width: 100%; max-width: 24rem; }
+.look :is(th, td) { text-align: left; padding: 0.3rem 0.8rem 0.3rem 0; border-top: 1px solid var(--rule); }
+.look.say { max-width: none; }
+.look.say td { vertical-align: top; }
+.look.say td:first-child { width: 38%; color: var(--ink-2); }
+.look.tails { max-width: none; margin-top: 0.45rem; line-height: 1.35; }
+.look .nb { white-space: nowrap; }
+.look tr:first-child th { border-top: 0; color: var(--ink-2); font-weight: 400; }
+
+/* which-test picture chart: columns = shape of the data, rows = what you know. One colour per family of tests */
+.map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; --t: var(--pen); --w: #1f8a5b; --s: #b4632a; }
+.map.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (prefers-color-scheme: dark) { .map { --w: #5cc795; --s: #e39a62; } }
+.map .shape { display: grid; justify-items: center; align-content: start; text-align: center; line-height: 1.25; }
+.map svg { width: 100%; max-width: 7rem; fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.map svg .a { fill: var(--ink); stroke: none; }
+.map svg .b { fill: var(--paper); stroke: var(--ink); }
+.map .band { grid-column: 1 / -1; margin: 0.7rem 0 0; color: var(--ink-2); }
+.chart > .band { color: var(--ink-2); }
+:is(.map, .chart) > .band b { color: var(--ink); margin-right: 0.4rem; }
+.map > div:not(.shape) { display: grid; gap: 0.5rem; }
+.map a { display: grid; place-content: center; text-align: center; min-height: 3.4rem; padding: 0.4rem 0.3rem; border: 2px solid var(--t); border-radius: 8px; color: var(--ink); font-weight: 600; line-height: 1.2; text-decoration: none; }
+.map a:hover { background: var(--paper); }
+.map a small { font-weight: 400; color: var(--ink-2); }
+.map a.both { grid-column: span 2; }
+.map a.w { border-color: var(--w); }
+.map a.s { border-color: var(--s); }
+.map a.c { border-color: var(--ink-2); }
+.map a[aria-current] { background: var(--t); border-color: var(--t); color: var(--paper); }
+.map a[aria-current] small { color: inherit; }
+.map a.w[aria-current] { background: var(--w); border-color: var(--w); }
+.map a.s[aria-current] { background: var(--s); border-color: var(--s); }
+.map a.c[aria-current] { background: var(--ink-2); border-color: var(--ink-2); }
+
+/* units with a chart: the chart is the sidebar, the page shows only the chosen test */
+.js .charted .card[name]:not([open]) { display: none; }
+.charted .card[name] { margin-top: 0; }
+.charted .card[name] > summary { cursor: default; padding-right: 1.1rem; }
+.charted .card[name] > summary::before { content: none; }
+/* sidebar sections, one open at a time. Closed ones stay in view while the open one scrolls */
+.papers { display: flex; gap: 1.1rem; margin: 0 0 0.6rem; padding-inline: 0.2rem; }
+.papers a { color: var(--ink-2); text-decoration: none; }
+.papers a:hover { color: var(--pen); }
+.unit { --h: 2.9rem; background: var(--paper); padding-bottom: 0.4rem; }
+.unit > summary { position: relative; display: flex; align-items: center; gap: 0.5rem; box-sizing: border-box; height: calc(var(--h) - 0.4rem); padding: 0 2.2rem 0 0.7rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; font-weight: 600; line-height: 1.2; }
+.unit > summary:hover, .unit.here > summary { color: var(--pen); }
+.unit[open] > summary { border-color: var(--pen); }
+.unit > summary::before, .unit[open] > summary::before { content: ""; position: absolute; right: 0.9rem; top: 50%; width: 0.4rem; height: 0.4rem; margin-top: -0.35rem; border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.unit[open] > summary::before { transform: translateY(0.2rem) rotate(225deg); }
+.unit .num { white-space: nowrap; }
+.chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; line-height: 1.3; padding: 0.6rem 0 0.5rem; }
+.chart p { margin: 0; }
+.chart .map { gap: 0.35rem; }
+.chart .map svg { max-width: 4.6rem; }
+.chart .map .band { margin-top: 0.35rem; }
+.chart .map > div:not(.shape) { gap: 0.35rem; }
+.chart .map a { min-height: 2.5rem; padding: 0.25rem 0.2rem; }
+@media (min-width: 760px) {
+  .charted .shell { grid-template-columns: clamp(17rem, 32vw, 22rem) minmax(0, 42rem); gap: clamp(1.2rem, 3vw, 2.5rem); }
+  .charted .side { position: sticky; top: 0; max-height: calc(100vh - 2.6rem); scrollbar-width: none; border: 0; margin-left: -0.3rem; padding: 0.3rem; }
+  .unit:not([open]) { position: sticky; z-index: 1; top: calc(var(--above) * var(--h)); bottom: calc(var(--below) * var(--h)); }
+  .charted .card[name] { scroll-margin-top: 100vh; } /* links to a test land at the page top */
+  .back-btn.to-chart { display: none; }
+}
+
+.focus .item { grid-template-columns: 1.6rem minmax(0, 1fr); padding-block: 0.9rem; }
+.focus .card .item:first-child { border-top: 0; padding-top: 0; }
+.focus .nomf .name::before { content: none; }
+.focus .nomf .hl { background: none; color: inherit; padding: 0 4px 0 0; }
+.focus .more-btn, .focus .settle-btn { border: 0; background: none; padding: 0; color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; border-radius: 2px; }
+.focus .more-btn[aria-expanded="true"] { background: none; color: var(--pen); }
+.focus .more { gap: 1.1rem; }
+.focus .settled-box summary { font-size: var(--s-1); }
+/* long formulas wrap at = and − instead of scrolling */
+.focus .math-row :is(.katex-display, .katex, .katex-html) { white-space: normal; }

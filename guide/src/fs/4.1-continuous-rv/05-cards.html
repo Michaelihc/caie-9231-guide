@@ -1,0 +1,155 @@
+<section class="intro">
+  <p class="big">$f$ is the curve. $F$ is the area under it so far.</p>
+  <div class="chain"><span class="fn">$f(x)$<small>PDF of X</small></span><span class="to"><small>integrate</small><i>→</i><i>←</i><small>differentiate</small></span><span class="fn">$F(x)$<small>CDF of X</small></span><span class="to"><small>swap x for y</small><i>→</i></span><span class="fn">$G(y)$<small>CDF of Y</small></span><span class="to"><small>differentiate</small><i>→</i></span><span class="fn">$g(y)$<small>PDF of Y</small></span></div>
+  <p>The examples use $f(x)=\tfrac38x^2$ for $0\le x\le2$.</p>
+</section>
+
+<section>
+  <details class="card" id="S2" name="card">
+    <summary><b>$f$ to $F$: integrate</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>First piece</b>
+          <p>Integrate $f$ from the left end to $x$. Use $t$ inside, because $x$ is now the end.</p><div class="fm eg">$$F(x)=\int_0^x\tfrac38t^2\,dt=\tfrac18x^3$$</div></li>
+        <li><b>Next piece, if there is one</b>
+          <p>Area so far + integral from the join to $x$.</p></li>
+        <li><b>Write all of it</b>
+          <p>0 before the range, 1 after.</p><div class="fm eg">$$F(x)=\begin{cases}0&x\lt0\\\tfrac18x^3&0\le x\le2\\1&x\gt2\end{cases}$$</div></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>Check: pieces match at the joins, and the last one ends at 1. Here $\tfrac18(2)^3=1$.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S7" name="card">
+    <summary><b>$F$ to $f$: differentiate</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Differentiate each piece</b>
+          <div class="fm eg">$$F(x)=\tfrac18x^3$$$$f(x)=\tfrac38x^2$$</div></li>
+        <li><b>Write the range</b>
+          <p>The 0 and the 1 both differentiate to 0, so they become "0 otherwise".</p><div class="fm eg">$$f(x)=\begin{cases}\tfrac38x^2&0\le x\le2\\0&\text{otherwise}\end{cases}$$</div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="card" id="S5" name="card">
+    <summary><b>PDF of $Y$, when $Y=X^2$</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Get $F$</b>
+          <p>Only given $f$? <a href="#S2">Integrate it</a>.</p><div class="fm eg">$$F(x)=\tfrac18x^3$$</div></li>
+        <li><b>Get $X$ on its own</b>
+          <p>Start from $\text P(Y\le y)$ and put $X^2$ in for $Y$.</p><div class="fm learn">$$\begin{aligned}G(y)&=\text P(Y\le y)\\&=\text P(X^2\le y)\\&=\text P(X\le\sqrt y)\\&=F(\sqrt y)\end{aligned}$$</div></li>
+        <li><b>Swap</b>
+          <p>In $F$, replace every $x$ with $\sqrt y$.</p><div class="fm eg">$$G(y)=\tfrac18(\sqrt y)^3=\tfrac18y^{\frac32}$$</div></li>
+        <li><b>New range</b>
+          <p>Put both ends through $Y=X^2$. Joins too.</p><div class="fm eg">$$0\le x\le2\ \text{ becomes }\ 0\le y\le4$$</div></li>
+        <li><b>Differentiate</b>
+          <p>Write the range and "0 otherwise".</p><div class="fm eg">$$g(y)=\tfrac3{16}\sqrt y,\quad 0\le y\le4$$</div></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>Never put $\sqrt y$ into $f$. Swap in $F$, then differentiate.</li>
+          <li>Only the CDF of $Y$ wanted? Stop after the new range. Write 0 before and 1 after.</li>
+          <li>$Y=\sqrt X$: $G(y)=F(y^2)$. $Y=X^3$: $G(y)=F(\sqrt[3]y)$.</li>
+          <li>$Y=10-X$: the sign flips and the ends swap. $G(y)=1-F(10-y)$.</li>
+          <li>$X$ can be negative: $F(\sqrt y)-F(-\sqrt y)$. It starts at $y=0$ if $X$ can be 0. For $-1\le x\le2$ there are two pieces, joining at $y=1$.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S1" name="card">
+    <summary><b>Find $k$</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Integrate each piece</b>
+          <p>Over its own range.</p></li>
+        <li><b>Total = 1</b>
+          <p>Add the pieces, set equal to 1, solve. <a href="#show">Full working</a></p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>Given $F$: it is 0 at the left end, 1 at the right end, and pieces match where they meet.</li>
+          <li>More letters? Use a given mean or probability too.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S3" name="card">
+    <summary><b>Find a probability or median</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Probability</b>
+          <p>Use $F$.</p><div class="fm learn">$$\text P(a\le X\le b)=F(b)-F(a)$$</div><div class="fm eg">$$\text P(1\le X\le2)=1-\tfrac18=\tfrac78$$</div></li>
+        <li><b>Median</b>
+          <p>Solve $F$ = 0.5. Quartiles: 0.25 and 0.75.</p><div class="fm eg">$$\tfrac18x^3=0.5$$$$x=\sqrt[3]4=1.59$$</div></li>
+        <li><b>Right piece</b>
+          <p>Use the piece whose range contains your answer. Test $F$ at the joins.</p></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>$Y=X^3$: median of $Y$ = (median of $X$)³. Works if $Y$ goes up whenever $X$ does. The mean of $X^3$ is not (mean)³.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S4" name="card">
+    <summary><b>Find E or Var</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Get $f$</b>
+          <p>Given $F$? <a href="#S7">Differentiate it</a>.</p></li>
+        <li><b>Mean</b>
+          <p>Multiply $f$ by $x$, then integrate.</p><div class="fm given">$$\text E(X)=\int x\,f(x)\,dx$$</div><div class="fm eg">$$\int_0^2x\cdot\tfrac38x^2\,dx=1.5$$</div></li>
+        <li><b>Variance</b>
+          <p>Multiply $f$ by $x^2$, integrate, then take off the mean squared.</p><div class="fm given">$$\text{Var}(X)=\int x^2f(x)\,dx-\{\text E(X)\}^2$$</div><div class="fm eg">$$\int_0^2x^2\cdot\tfrac38x^2\,dx=2.4$$$$2.4-1.5^2=0.15$$</div></li>
+        <li><b>E of anything else</b>
+          <p>Multiply $f$ by that thing, then integrate. Leave the $x$ in $f$ alone.</p><div class="fm learn">$$\text E\big(g(X)\big)=\int g(x)\,f(x)\,dx$$</div><div class="fm eg">$$\text E\!\left(\tfrac1X\right)=\int_0^2\tfrac1x\cdot\tfrac38x^2\,dx=0.75$$</div></li>
+      </ol>
+      <details class="extra"><summary>Watch out</summary>
+        <ul>
+          <li>$\text E(\sqrt X)$ is not $\sqrt{\text E(X)}$.</li>
+          <li>$\text{Var}(\sqrt X)=\text E(X)-\{\text E(\sqrt X)\}^2$.</li>
+          <li>Want $\text E(Y)$ and $Y=X^2$? Work out $\text E(X^2)$ from $f$. You do not need the PDF of $Y$.</li>
+        </ul>
+      </details>
+    </div>
+  </details>
+
+  <details class="card" id="S6" name="card">
+    <summary><b>Sketch the PDF</b></summary>
+    <div class="body">
+      <ol class="moves">
+        <li><b>Get $f$</b>
+          <p>Given $F$? <a href="#S7">Differentiate it</a>.</p></li>
+        <li><b>Draw</b>
+          <p>Each piece only over its own range. Pieces can jump.</p></li>
+        <li><b>Label</b>
+          <p>The ends, the joins and their heights.</p></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="card" id="show" name="card">
+    <summary><b>Show that: exact working</b></summary>
+    <div class="body">
+      <p>The answer is given, so the marks are for the working. Write every line.</p>
+      <ol class="moves">
+        <li><b>Show that k = 3/8</b>
+          <p>$f(x)=kx^2$ for $0\le x\le2$. Total area is 1:</p><div class="fm">$$\int_0^2kx^2\,dx=1$$$$\left[\tfrac13kx^3\right]_0^2=1$$$$\tfrac83k=1$$$$k=\tfrac38$$</div></li>
+        <li><b>Verify that the median is 3</b>
+          <p>A different $F$. Put 3 into it. You must reach 0.5:</p><div class="fm">$$F(3)=\tfrac1{12}(3)^2-\tfrac1{108}(3)^3=\tfrac34-\tfrac14=\tfrac12$$</div></li>
+        <li><b>Is the median of Y bigger than the median of X?</b>
+          <p>Put the median of $X$ into the CDF of $Y$:</p><div class="fm">$$G(m)=0.379\lt0.5$$</div><p>"So the median of $Y$ is greater than the median of $X$."</p></li>
+      </ol>
+      <div class="fm no lose"><p>A CDF without "0 before" and "1 after".</p><p>A PDF without "0 otherwise".</p><p>A missing range on any piece.</p></div>
+    </div>
+  </details>
+</section>

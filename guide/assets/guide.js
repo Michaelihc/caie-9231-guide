@@ -159,3 +159,96 @@ if (formulas.length) {
   refresh();
   if (location.hash) openFor(location.hash.slice(1));
 }
+
+// ---- Focus layout: cards. Links open the card they point at. A fixed Back button (and the browser's back)
+// returns to the card and scroll position the link was in, also across pages. Kept in history.state:
+//   ret = where to return to on this entry, from = label for the Back button.
+const cards = [...document.querySelectorAll(".card")];
+if (cards.length) {
+  let restoring = false, printing = false;
+  // Pages with charts in the sidebar ("menu" in units.json): the charts are the only menu. One question card shows
+  // at a time, always at the top, and it cannot be closed.
+  const charted = document.querySelector(".chart");
+  const folds = [...document.querySelectorAll(".unit")];
+  const questions = charted ? cards.filter((c) => c.getAttribute("name")) : [];
+  const syncChart = () => {
+    if (!charted || printing) return;
+    if (!questions.some((c) => c.open)) questions[0].open = true;
+    document.querySelectorAll(".chart a").forEach((a) => {
+      const here = a.pathname === location.pathname && questions.some((c) => c.open && `#${c.id}` === a.hash);
+      if (here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  };
+  const openUp = (el) => { for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; };
+  const reveal = (id) => {
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    openUp(el);
+    syncChart();
+    requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+  };
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "back-btn";
+  back.addEventListener("click", () => history.back());
+  document.body.append(back);
+  const showBack = () => {
+    const from = history.state?.from;
+    back.hidden = !from;
+    back.classList.toggle("to-chart", from === "Back to chart");
+    back.textContent = from ? `← ${from}` : "";
+  };
+  const restore = ({ open, y, unit }) => {
+    restoring = true;
+    cards.forEach((c) => { c.open = open.includes(c.id); });
+    if (folds[unit]) folds[unit].open = true;
+    syncChart();
+    setTimeout(() => { scrollTo(0, y); restoring = false; }, 60);
+  };
+
+  questions.forEach((c) => {
+    const title = c.querySelector("summary");
+    title.tabIndex = -1;
+    title.addEventListener("click", (e) => e.preventDefault());
+  });
+  cards.filter((c) => !questions.includes(c)).forEach((c) => {
+    // opening one card closes another above it, which would push the new one off screen
+    c.addEventListener("toggle", () => {
+      if (!restoring && c.open && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: "start" });
+    });
+    // closing from the pinned title: stay at the card
+    c.querySelector("summary").addEventListener("click", () => {
+      if (c.open && c.getBoundingClientRect().top < 0) setTimeout(() => c.scrollIntoView({ block: "start" }));
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("main section a[href], .chart a[href]");
+    if (!a?.hash || a.origin !== location.origin || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const card = a.closest(".card"), step = a.closest(".moves > li");
+    const name = a.closest(".chart") ? "Back to chart"
+      : step ? `Back to step ${[...step.parentElement.children].indexOf(step) + 1}` : "Back";
+    history.replaceState({ ...history.state, ret: { open: cards.filter((c) => c.open).map((c) => c.id), y: scrollY, unit: folds.findIndex((d) => d.open) } }, "");
+    if (a.pathname !== location.pathname) { sessionStorage.setItem("caie9231.from", name); return; }
+    e.preventDefault();
+    history.pushState({ from: name }, "", a.hash);
+    showBack();
+    reveal(a.hash.slice(1));
+  });
+  addEventListener("popstate", () => {
+    showBack();
+    if (history.state?.ret) restore(history.state.ret);
+    else reveal(location.hash.slice(1));
+  });
+
+  const from = sessionStorage.getItem("caie9231.from");
+  sessionStorage.removeItem("caie9231.from");
+  if (from && location.hash) history.replaceState({ from }, "");
+  showBack();
+  syncChart();
+  if (history.state?.ret && performance.getEntriesByType("navigation")[0]?.type === "back_forward") restore(history.state.ret);
+  else if (location.hash) reveal(location.hash.slice(1));
+  // print everything: exclusive cards must lose their shared name first
+  addEventListener("beforeprint", () => { printing = true; cards.forEach((c) => { c._was = [c.open, c.getAttribute("name")]; c.removeAttribute("name"); c.open = true; }); });
+  addEventListener("afterprint", () => { cards.forEach((c) => { c.open = c._was[0]; if (c._was[1]) c.setAttribute("name", c._was[1]); }); printing = false; });
+}

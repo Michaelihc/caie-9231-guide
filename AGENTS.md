@@ -134,8 +134,41 @@ Pick whichever is clearer for the reader; don't translate for the sake of it. Ad
   1.4 matrices, 1.5 polar coords, 1.6 vectors, 1.7 proof by induction.
 - FP2 (Paper 2): 2.1 hyperbolic fns, 2.2 matrices, 2.3 differentiation, 2.4 integration,
   2.5 complex numbers, 2.6 differential equations.
+- FM (Paper 3): 3.1 projectiles, 3.2 rigid body equilibrium, 3.3 circular motion, 3.4 Hooke's law,
+  3.5 variable force, 3.6 momentum.
+- FS (Paper 4): 4.1 continuous random variables, 4.2 inference (normal, t), 4.3 χ² tests, 4.4 non-parametric tests,
+  4.5 PGFs.
 - List lives in `guide/units.json`. Unit with no source folder ⇒ builds as "not done" placeholder.
 - Done: FP1 1.6 vectors, FP2 2.2 matrices, FP2 2.6 differential equations.
+- Done, FS: all of 4.1–4.5. No "Watch it solved" / mega problems yet.
+  Chooser for which test to use (all 11) is one picture chart card (columns = data shape, rows = what you know), `guide/src/fs/_which.html`, put in 4.2, 4.3
+  and 4.4 with `{{which}}`. It matches the wording of 119 past
+  paper questions: Wilcoxon, sign, fit and independence questions always name the test; only mean questions need choosing
+  (two big samples were always 35+, small ones 12 or fewer). One big sample is 9709, never asked in 9231, so left out.
+
+## Focus layout (FS)
+
+Paper 4 pages use a calmer layout (`"layout": "focus"` on the part in `units.json`). User asked: "cleaner, easier to
+understand, explain like I have ADHD". On these pages this section beats the Writing style, chip, trigger and
+edge-case markup rules above; the syllabus/paper rule still holds.
+
+- One thing at a time. A page is a list of closed cards; opening one closes the others. No index box, no legend.
+- One pattern everywhere: `intro` (one `big` line), question cards, "Help" cards. All cards look the same:
+  title only, numbered `moves`, at most one closed `extra` called "Watch out".
+- Every test has the same four steps: Hypotheses, Test statistic, Critical value (sign test: Probability), Conclude.
+- No repetition (user asked): say a thing once per page and link to it. No separate formula list; `fm learn` marks what
+  is not in MF19, `fm given` what is. So no Word equation or Settle on these pages.
+- Full, short sentences. No ⇒ chains.
+- Help cards have no `name`, so the test card stays open. guide.js shows a fixed Back button after any card link.
+- One layout (user asked): the sidebar has one fold-out section per entry, one open at a time, each holding its own menu
+  (`"menu"` in `units.json`): `_crv.html` on 4.1, the which-test chart `_which.html` on 4.2 to 4.4, `_pgf.html` on 4.5.
+  The page shows only the chosen card, so every question card needs a box in the menu. Under 760px the sections sit
+  above the card, with a Back to chart button.
+- Units with the same `"group"` in `units.json` (4.2 to 4.4, "Hypothesis tests") are one entry in every list and pager.
+- 4.1 is built around f to F to G to g (`chain` picture). All its examples use f(x) = 3x²/8 on 0 to 2; `fm eg` marks them.
+- Assumptions sit in a `fm say` box at the end of each test, reasons in `_reasons.html` (`{{reasons}}` on 4.2 to 4.4), "show that" working in the `show` cards.
+  Use mark scheme wording, and list answers the mark schemes give B0.
+- Every card id is a link target; links open the card.
 
 ## Workflow per unit
 

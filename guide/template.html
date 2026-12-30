@@ -11,13 +11,10 @@
 <link rel="stylesheet" href="{{root}}assets/katex/katex.min.css">
 <link rel="stylesheet" href="{{root}}assets/style.css">
 </head>
-<body>
+<body class="{{cls}}">
 <div class="shell">
   <nav class="side" aria-label="Units">
-    <details class="side-fold" open>
-      <summary>All units</summary>
-      {{nav}}
-    </details>
+    {{side}}
   </nav>
   <main>
     <nav class="crumbs" aria-label="Breadcrumb">{{crumbs}}</nav>
@@ -26,7 +23,7 @@
   </main>
 </div>
 <script>
-  // sidebar starts folded on narrow screens
+  // unit list starts folded on narrow screens
   if (matchMedia("(max-width: 900px)").matches) document.querySelector(".side-fold")?.removeAttribute("open");
 </script>
 <script src="{{root}}assets/guide.js"></script>
