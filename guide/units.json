@@ -48,9 +48,9 @@
       "paper": "Paper 4",
       "units": [
         { "num": "4.1", "slug": "continuous-rv", "title": "Continuous random variables", "menu": "_crv.html" },
-        { "num": "4.2", "slug": "inference", "title": "Inference using normal and t-distributions", "menu": "_which.html" },
-        { "num": "4.3", "slug": "chi-squared", "title": "Chi-squared tests", "menu": "_which.html" },
-        { "num": "4.4", "slug": "non-parametric", "title": "Non-parametric tests", "menu": "_which.html" },
+        { "num": "4.2", "slug": "inference", "title": "Inference using normal and t-distributions", "group": "Hypothesis tests", "menu": "_which.html" },
+        { "num": "4.3", "slug": "chi-squared", "title": "Chi-squared tests", "group": "Hypothesis tests", "menu": "_which.html" },
+        { "num": "4.4", "slug": "non-parametric", "title": "Non-parametric tests", "group": "Hypothesis tests", "menu": "_which.html" },
         { "num": "4.5", "slug": "pgf", "title": "Probability generating functions", "menu": "_pgf.html" }
       ]
     }

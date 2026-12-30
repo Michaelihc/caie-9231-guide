@@ -160,10 +160,13 @@ edge-case markup rules above; the syllabus/paper rule still holds.
   is not in MF19, `fm given` what is. So no Word equation or Settle on these pages.
 - Full, short sentences. No ⇒ chains.
 - Help cards have no `name`, so the test card stays open. guide.js shows a fixed Back button after any card link.
-- One layout (user asked): each unit has a menu in the sidebar (`"menu"` in `units.json`): the which-test chart
-  `_which.html` on 4.2 to 4.4, `_crv.html` on 4.1, `_pgf.html` on 4.5. The page shows only the chosen card, so every
-  question card needs a box in the menu. Under 760px the menu sits above the card, with a Back to chart button.
-- Assumptions and reasons live in `_reasons.html` (`{{reasons}}` on 4.2 to 4.4), "show that" working in the `show` cards.
+- One layout (user asked): the sidebar has one fold-out section per entry, one open at a time, each holding its own menu
+  (`"menu"` in `units.json`): `_crv.html` on 4.1, the which-test chart `_which.html` on 4.2 to 4.4, `_pgf.html` on 4.5.
+  The page shows only the chosen card, so every question card needs a box in the menu. Under 760px the sections sit
+  above the card, with a Back to chart button.
+- Units with the same `"group"` in `units.json` (4.2 to 4.4, "Hypothesis tests") are one entry in every list and pager.
+- 4.1 is built around f to F to G to g (`chain` picture). All its examples use f(x) = 3x²/8 on 0 to 2; `fm eg` marks them.
+- Assumptions sit in a `fm say` box at the end of each test, reasons in `_reasons.html` (`{{reasons}}` on 4.2 to 4.4), "show that" working in the `show` cards.
   Use mark scheme wording, and list answers the mark schemes give B0.
 - Every card id is a link target; links open the card.
 

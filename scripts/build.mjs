@@ -59,20 +59,47 @@ for (const part of manifest.parts) {
   }
 }
 
+// What lists show: units with the same "group" are one entry (it opens the group's first unit).
+const entries = [];
+for (const u of units) {
+  const last = entries.at(-1);
+  if (u.group && last?.part === u.part && last.title === u.group) {
+    last.units.push(u);
+    last.num = `${last.units[0].num} to ${u.num}`;
+    last.done &&= u.done;
+  } else entries.push({ part: u.part, units: [u], num: u.num, title: u.group ?? u.title, href: u.href, done: u.done });
+}
+const entryOf = (u) => entries.find((e) => e.units.includes(u));
+
 // ---- page pieces ------------------------------------------------------------
 const rel = (depth) => "../".repeat(depth);
 
+// Sidebar of a unit with a "menu": one fold-out section per entry of the part, each holding that entry's own menu.
+function menuHtml(current) {
+  const list = entries.filter((e) => e.part === current.part);
+  const papers = manifest.parts
+    .map((p) => (p === current.part ? `<b>${p.id.toUpperCase()}</b>` : `<a href="../${p.id}/index.html" title="${esc(p.title)}">${p.id.toUpperCase()}</a>`))
+    .join("");
+  const sections = list.map((e, i) => {
+    const here = e.units.includes(current);
+    let menu = fs.readFileSync(G("src", e.part.id, e.units[0].menu), "utf8");
+    if (!here) menu = menu.replaceAll('href="#', `href="${path.basename(e.href)}#`);
+    return `<details class="unit${here ? " here" : ""}" name="units" style="--above:${i};--below:${list.length - 1 - i}"${here ? " open" : ""}>
+<summary><span class="num">${e.num}</span> ${esc(e.title)}</summary>
+${menu}</details>`;
+  });
+  return `<p class="papers">${papers}</p>${sections.join("")}`;
+}
+
 function navHtml(current, depth) {
-  // focus layout: sidebar lists only the part you are in
-  const focus = current?.part.layout === "focus";
   return manifest.parts
     .map((part) => {
-      if (focus && part !== current.part) return `<div class="nav-part"><a class="nav-head other" href="${rel(depth)}${part.id}/index.html">${part.id.toUpperCase()} ${esc(part.title)}</a></div>`;
-      const items = units
+      const items = entries
         .filter((u) => u.part === part)
         .map((u) => {
-          const cls = [u.done ? "done" : "todo", u === current ? "here" : ""].join(" ").trim();
-          const cur = u === current ? ' aria-current="page"' : "";
+          const here = u.units.includes(current);
+          const cls = [u.done ? "done" : "todo", here ? "here" : ""].join(" ").trim();
+          const cur = here ? ' aria-current="page"' : "";
           const badge = u.done ? "" : '<span class="todo-badge">not done</span>';
           return `<li class="${cls}"><a href="${rel(depth)}${u.href}"${cur}><span class="num">${u.num}</span> ${esc(u.title)}</a>${badge}</li>`;
         })
@@ -89,8 +116,8 @@ function crumbs(trail, depth) {
 }
 
 function pager(u, depth) {
-  const i = units.indexOf(u);
-  const prev = units[i - 1], next = units[i + 1];
+  const i = entries.indexOf(entryOf(u));
+  const prev = entries[i - 1], next = entries[i + 1];
   const link = (x, dir) =>
     x
       ? `<a class="${dir}" href="${rel(depth)}${x.href}"><small>${dir === "prev" ? "Previous" : "Next"}</small>${x.num} ${esc(x.title)}${x.done ? "" : " (not done)"}</a>`
@@ -121,9 +148,11 @@ function page({ title, depth, current, trail, content, pagerHtml = "" }) {
   return template
     .replace("{{title}}", esc(title))
     .replace("{{cls}}", [current?.part.layout, current?.menu && "charted"].filter(Boolean).join(" "))
-    .replace("{{menu}}", () => (current?.menu ? fs.readFileSync(G("src", current.part.id, current.menu), "utf8") : ""))
     .replaceAll("{{root}}", rel(depth))
-    .replace("{{nav}}", () => navHtml(current, depth))
+    .replace("{{side}}", () => (current?.menu ? menuHtml(current) : `<details class="side-fold" open>
+      <summary>All units</summary>
+      ${navHtml(current, depth)}
+    </details>`))
     .replace("{{crumbs}}", () => crumbs(trail, depth))
     .replace("{{content}}", () => content.replaceAll("{{root}}", rel(depth)))
     .replace("{{pager}}", () => pagerHtml);
@@ -151,7 +180,7 @@ for (const u of units) {
   const focus = u.part.layout === "focus";
   const head = `<header class="top">
   ${focus ? "" : `<span class="course">9231 ${u.part.paper}, syllabus ${u.num}</span>`}
-  <h1>${esc(u.title)}</h1>
+  <h1>${esc(entryOf(u).title)}</h1>
   ${u.done && !focus ? KEY : ""}
 </header>`;
   let body;
@@ -181,7 +210,7 @@ function unitTable(list, depth) {
 }
 
 for (const part of manifest.parts) {
-  const list = units.filter((u) => u.part === part);
+  const list = entries.filter((u) => u.part === part);
   const n = list.filter((u) => u.done).length;
   write(`${part.id}/index.html`, page({
     title: `${part.id.toUpperCase()} ${part.title}`,
@@ -194,7 +223,7 @@ for (const part of manifest.parts) {
 
 const partsHtml = manifest.parts
   .map((part) => {
-    const list = units.filter((u) => u.part === part);
+    const list = entries.filter((u) => u.part === part);
     const n = list.filter((u) => u.done).length;
     return `<section><h2><a href="${part.id}/index.html">${part.id.toUpperCase()} ${esc(part.title)}</a> <small>${part.paper}, ${n} of ${list.length} done</small></h2>${unitTable(list, 0)}</section>`;
   })

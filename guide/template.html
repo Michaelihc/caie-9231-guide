@@ -13,11 +13,8 @@
 </head>
 <body class="{{cls}}">
 <div class="shell">
-  <nav class="side" aria-label="Units">{{menu}}
-    <details class="side-fold" open>
-      <summary>All units</summary>
-      {{nav}}
-    </details>
+  <nav class="side" aria-label="Units">
+    {{side}}
   </nav>
   <main>
     <nav class="crumbs" aria-label="Breadcrumb">{{crumbs}}</nav>
@@ -26,8 +23,8 @@
   </main>
 </div>
 <script>
-  // unit list starts folded on narrow screens and under a chart
-  if (matchMedia("(max-width: 900px)").matches || document.body.classList.contains("charted")) document.querySelector(".side-fold")?.removeAttribute("open");
+  // unit list starts folded on narrow screens
+  if (matchMedia("(max-width: 900px)").matches) document.querySelector(".side-fold")?.removeAttribute("open");
 </script>
 <script src="{{root}}assets/guide.js"></script>
 </body>
