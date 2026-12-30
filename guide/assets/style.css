@@ -340,6 +340,9 @@ section.store { display: contents; }
 .fm.no { border-left-color: #d9534f; }
 .fm.no::before { display: block; font-weight: 600; content: "✗ No mark for"; }
 .fm.no.lose::before { content: "✗ Can lose a mark"; }
+.fm.say { margin-top: 1rem; border-left-color: var(--pen); }
+.fm.say::before { display: block; font-weight: 600; content: "If it asks for an assumption"; }
+.fm.say .x { color: var(--ink-2); }
 .focus { --hl-mark: #e2b800; }
 
 .extra { border-top: 1px solid var(--rule); padding-top: 0.6rem; }
